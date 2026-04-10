@@ -27,11 +27,12 @@ const EMPTY_AUTH_FORM: AuthFormState = {
 }
 
 export function useAuthSession() {
+  const [authReady, setAuthReady] = useState(false)
+  const [hasGuestAccess, setHasGuestAccess] = useState(false)
   const [statusText, setStatusText] = useState(GUEST_STATUS)
   const [currentSession, setCurrentSession] = useState<Session | null>(null)
   const [currentProfile, setCurrentProfile] = useState<Profile | null>(null)
 
-  const [authModalOpen, setAuthModalOpen] = useState(false)
   const [authMode, setAuthMode] = useState<AuthMode>(AuthMode.SignIn)
   const [authRole, setAuthRole] = useState<UserRole>(UserRole.Teacher)
   const [authForm, setAuthForm] = useState<AuthFormState>(EMPTY_AUTH_FORM)
@@ -46,10 +47,13 @@ export function useAuthSession() {
   }, [])
 
   const bootstrapAuthState = useCallback(async (sessionOverride?: Session | null) => {
+    setAuthReady(false)
+
     if (!isSupabaseConfigured()) {
       setCurrentSession(null)
       setCurrentProfile(null)
       setStatusText(GUEST_STATUS)
+      setAuthReady(true)
       return null
     }
 
@@ -59,6 +63,7 @@ export function useAuthSession() {
     if (!activeSession?.user) {
       setCurrentProfile(null)
       setStatusText(GUEST_STATUS)
+      setAuthReady(true)
       return null
     }
 
@@ -67,16 +72,19 @@ export function useAuthSession() {
     if (!fetchedProfile) {
       setCurrentProfile(null)
       setStatusText(GUEST_STATUS)
+      setAuthReady(true)
       return null
     }
 
     const ensuredProfile = await ensureProfileRow(activeSession, fetchedProfile)
     setCurrentProfile(ensuredProfile)
+    setHasGuestAccess(false)
     setStatusText(
       `${ensuredProfile.full_name || ensuredProfile.email || 'Kullanıcı'} olarak giriş yaptınız. Rol: ${
         ensuredProfile.role === UserRole.Teacher ? 'Öğretmen' : 'Öğrenci'
       }.`,
     )
+    setAuthReady(true)
 
     return {
       session: activeSession,
@@ -88,21 +96,20 @@ export function useAuthSession() {
     void bootstrapAuthState()
   }, [bootstrapAuthState])
 
-  const openAuthModal = useCallback((mode: AuthMode) => {
+  const changeAuthMode = useCallback((mode: AuthMode) => {
     setAuthMode(mode)
     setAuthRole(UserRole.Teacher)
-    resetAuthForm()
-    setAuthModalOpen(true)
-  }, [resetAuthForm])
-
-  const closeAuthModal = useCallback(() => {
-    setAuthModalOpen(false)
     resetAuthForm()
   }, [resetAuthForm])
 
   const continueAsGuest = useCallback(() => {
-    setAuthModalOpen(false)
+    setHasGuestAccess(true)
     setStatusText(GUEST_CONTINUE_STATUS)
+  }, [])
+
+  const leaveGuestMode = useCallback(() => {
+    setHasGuestAccess(false)
+    setStatusText(GUEST_STATUS)
   }, [])
 
   const submitAuth = useCallback(async () => {
@@ -135,7 +142,6 @@ export function useAuthSession() {
         return null
       }
 
-      setAuthModalOpen(false)
       resetAuthForm()
       return bootstrapAuthState(session)
     } catch (error) {
@@ -148,28 +154,30 @@ export function useAuthSession() {
 
   const signOut = useCallback(async () => {
     resetAuthForm()
-    setAuthModalOpen(false)
+    setHasGuestAccess(false)
     await signOutFromSupabase()
     await bootstrapAuthState(null)
   }, [bootstrapAuthState, resetAuthForm])
 
   return {
+    authReady,
+    hasGuestAccess,
     statusText,
     setStatusText,
     currentSession,
     currentProfile,
-    authModalOpen,
     authMode,
     authRole,
     authForm,
     authBusy,
     authError,
     authSuccess,
+    setAuthMode,
     setAuthRole,
     setAuthForm,
-    closeAuthModal,
-    openAuthModal,
+    changeAuthMode,
     continueAsGuest,
+    leaveGuestMode,
     submitAuth,
     signOut,
     bootstrapAuthState,

@@ -1,5 +1,9 @@
 import type { Dispatch, SetStateAction } from 'react'
 
+import GroupRoundedIcon from '@mui/icons-material/GroupRounded'
+import PersonAddAltRoundedIcon from '@mui/icons-material/PersonAddAltRounded'
+import { Alert, Box, Button, Card, CardContent, Divider, MenuItem, Stack, TextField, Typography } from '@mui/material'
+
 import { ProgramsList } from './ProgramsList'
 import { EDUCATION_LEVEL_OPTIONS, EDUCATION_LEVELS } from '../data/legacy'
 import { EducationLevel, ExamTrack, type ManagedStudent, type ManagedStudentCreateForm, type ProgramRecord, type SaveFeedback } from '../types'
@@ -30,146 +34,140 @@ export function TeacherToolsPanel({
   getStudentUsernameFromEmail,
 }: TeacherToolsPanelProps) {
   return (
-    <div className="mini-card">
-      <h4>Öğretmen Paneli</h4>
-      <div className="mini-muted">
-        Öğrenci hesabını siz oluşturun. Öğrenci bu kullanıcı adı ve belirlediğiniz şifreyle giriş yapabilecek.
-      </div>
+    <Card variant="outlined" sx={{ borderRadius: 4 }}>
+      <CardContent>
+        <Stack spacing={3}>
+          <Box>
+            <Typography variant="h6" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <PersonAddAltRoundedIcon />
+              Öğretmen Paneli
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              Öğrenci hesaplarını oluşturun ve seçili öğrencinin kayıtlı programlarını yönetin.
+            </Typography>
+          </Box>
 
-      <div className="field" style={{ marginTop: 10 }}>
-        <label htmlFor="teacherStudentNameInput">Ad Soyad</label>
-        <input
-          id="teacherStudentNameInput"
-          value={managedStudentForm.fullName}
-          placeholder="Öğrenci adı soyadı"
-          onChange={(event) => {
-            setManagedStudentForm((current) => ({ ...current, fullName: event.target.value }))
-          }}
-        />
-      </div>
+          <Stack spacing={2}>
+            <TextField
+              label="Ad Soyad"
+              value={managedStudentForm.fullName}
+              onChange={(event) => setManagedStudentForm((current) => ({ ...current, fullName: event.target.value }))}
+              fullWidth
+            />
 
-      <div className="field">
-        <label htmlFor="teacherStudentEducationLevel">Kademe</label>
-        <select
-          id="teacherStudentEducationLevel"
-          value={managedStudentForm.educationLevel}
-          onChange={(event) => {
-            setManagedStudentForm((current) => ({
-              ...current,
-              educationLevel: event.target.value as ManagedStudentCreateForm['educationLevel'],
-              classLevel: '',
-              examTrack: '',
-            }))
-          }}
-        >
-          <option value="">Kademe seçiniz</option>
-          {EDUCATION_LEVEL_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      </div>
+            <TextField
+              select
+              label="Kademe"
+              value={managedStudentForm.educationLevel}
+              onChange={(event) => {
+                setManagedStudentForm((current) => ({
+                  ...current,
+                  educationLevel: event.target.value as ManagedStudentCreateForm['educationLevel'],
+                  classLevel: '',
+                  examTrack: '',
+                }))
+              }}
+              fullWidth
+            >
+              <MenuItem value="">Kademe seçiniz</MenuItem>
+              {EDUCATION_LEVEL_OPTIONS.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {option}
+                </MenuItem>
+              ))}
+            </TextField>
 
-      {managedStudentForm.educationLevel !== EducationLevel.Undergraduate ? (
-        <div className="field">
-          <label htmlFor="teacherStudentClassLevel">Sınıf</label>
-          <select
-            id="teacherStudentClassLevel"
-            value={managedStudentForm.classLevel}
-            onChange={(event) => {
-              setManagedStudentForm((current) => ({ ...current, classLevel: event.target.value }))
-            }}
-          >
-            <option value="">{managedStudentForm.educationLevel ? 'Sınıf seçiniz' : 'Önce kademe seçiniz'}</option>
-            {(managedStudentForm.educationLevel ? EDUCATION_LEVELS[managedStudentForm.educationLevel] ?? [] : []).map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : (
-        <div className="field">
-          <label htmlFor="teacherStudentExamTrack">Sınav</label>
-          <select
-            id="teacherStudentExamTrack"
-            value={managedStudentForm.examTrack}
-            onChange={(event) => {
-              setManagedStudentForm((current) => ({
-                ...current,
-                examTrack: event.target.value as ManagedStudentCreateForm['examTrack'],
-              }))
-            }}
-          >
-            <option value="">Sınav seçiniz</option>
-            <option value={ExamTrack.KPSSB}>{ExamTrack.KPSSB}</option>
-            <option value={ExamTrack.MEBAGS}>{ExamTrack.MEBAGS}</option>
-          </select>
-        </div>
-      )}
+            {managedStudentForm.educationLevel !== EducationLevel.Undergraduate ? (
+              <TextField
+                select
+                label="Sınıf"
+                value={managedStudentForm.classLevel}
+                onChange={(event) => setManagedStudentForm((current) => ({ ...current, classLevel: event.target.value }))}
+                fullWidth
+              >
+                <MenuItem value="">{managedStudentForm.educationLevel ? 'Sınıf seçiniz' : 'Önce kademe seçiniz'}</MenuItem>
+                {(managedStudentForm.educationLevel ? EDUCATION_LEVELS[managedStudentForm.educationLevel] ?? [] : []).map((option) => (
+                  <MenuItem key={option} value={option}>
+                    {option}
+                  </MenuItem>
+                ))}
+              </TextField>
+            ) : (
+              <TextField
+                select
+                label="Sınav"
+                value={managedStudentForm.examTrack}
+                onChange={(event) => {
+                  setManagedStudentForm((current) => ({
+                    ...current,
+                    examTrack: event.target.value as ManagedStudentCreateForm['examTrack'],
+                  }))
+                }}
+                fullWidth
+              >
+                <MenuItem value="">Sınav seçiniz</MenuItem>
+                <MenuItem value={ExamTrack.KPSSB}>{ExamTrack.KPSSB}</MenuItem>
+                <MenuItem value={ExamTrack.MEBAGS}>{ExamTrack.MEBAGS}</MenuItem>
+              </TextField>
+            )}
 
-      <div className="field">
-        <label htmlFor="teacherStudentPasswordInput">Şifre</label>
-        <input
-          id="teacherStudentPasswordInput"
-          type="password"
-          value={managedStudentForm.password}
-          placeholder="En az 6 karakter"
-          onChange={(event) => {
-            setManagedStudentForm((current) => ({ ...current, password: event.target.value }))
-          }}
-        />
-      </div>
+            <TextField
+              label="Şifre"
+              type="password"
+              value={managedStudentForm.password}
+              onChange={(event) => setManagedStudentForm((current) => ({ ...current, password: event.target.value }))}
+              fullWidth
+            />
 
-      <div className="actions" style={{ marginTop: 10 }}>
-        <button type="button" className="primary" onClick={onCreateManagedStudent}>
-          Öğrenciyi Oluştur
-        </button>
-      </div>
+            <Button variant="contained" onClick={onCreateManagedStudent}>
+              Öğrenciyi Oluştur
+            </Button>
 
-      <div className={`teacher-result${managedStudentMessage ? ` is-${managedStudentMessage.type}` : ''}`}>
-        {managedStudentMessage?.message || ''}
-      </div>
+            {managedStudentMessage ? <Alert severity={managedStudentMessage.type === 'success' ? 'success' : 'error'}>{managedStudentMessage.message}</Alert> : null}
+          </Stack>
 
-      <div className="teacher-student-panel">
-        <div className="mini-muted">Bağlı öğrenciler</div>
-        <div className="link-list">
-          {linkedStudents.length ? linkedStudents.map((student) => {
-            const detail = student.education_level === EducationLevel.Undergraduate
-              ? 'Lisans öğrencisi'
-              : [student.class_level, student.education_level].filter(Boolean).join(' / ')
-            const username = getStudentUsernameFromEmail(student.email || '')
+          <Divider />
 
-            return (
-              <div key={student.id} className="link-chip">
-                <strong>{student.full_name || 'Öğrenci'}</strong>
-                <br />
-                {detail || '-'}
-                {username ? (
-                  <>
-                    <br />
-                    Kullanıcı adı: <strong>{username}</strong>
-                  </>
-                ) : null}
-              </div>
-            )
-          }) : <div className="link-chip">Henüz bağlı öğrenci yok.</div>}
-        </div>
-      </div>
+          <Stack spacing={1.5}>
+            <Typography variant="subtitle1" sx={{ display: 'flex', alignItems: 'center', gap: 1, fontWeight: 700 }}>
+              <GroupRoundedIcon fontSize="small" />
+              Bağlı Öğrenciler
+            </Typography>
 
-      <div className="teacher-student-panel">
-        <div className="mini-muted">Seçili öğrencinin kayıtlı programları</div>
-        <div className="link-list">
-          <ProgramsList
-            items={sortedTeacherPrograms}
-            emptyText="Seçili öğrenci için kayıtlı program yok."
-            onOpen={onOpenTeacherProgram}
-            onEdit={onEditTeacherProgram}
-            onDelete={onDeleteProgram}
-          />
-        </div>
-      </div>
-    </div>
+            <Stack spacing={1.25}>
+              {linkedStudents.length ? linkedStudents.map((student) => {
+                const detail = student.education_level === EducationLevel.Undergraduate
+                  ? 'Lisans öğrencisi'
+                  : [student.class_level, student.education_level].filter(Boolean).join(' / ')
+                const username = getStudentUsernameFromEmail(student.email || '')
+
+                return (
+                  <Card key={student.id} variant="outlined">
+                    <CardContent sx={{ py: 1.75 }}>
+                      <Typography sx={{ fontWeight: 700 }}>{student.full_name || 'Öğrenci'}</Typography>
+                      <Typography variant="body2" color="text.secondary">{detail || '-'}</Typography>
+                      {username ? <Typography variant="body2" color="text.secondary">Kullanıcı adı: {username}</Typography> : null}
+                    </CardContent>
+                  </Card>
+                )
+              }) : <Typography color="text.secondary">Henüz bağlı öğrenci yok.</Typography>}
+            </Stack>
+          </Stack>
+
+          <Divider />
+
+          <Stack spacing={1.5}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Seçili Öğrencinin Programları</Typography>
+            <ProgramsList
+              items={sortedTeacherPrograms}
+              emptyText="Seçili öğrenci için kayıtlı program yok."
+              onOpen={onOpenTeacherProgram}
+              onEdit={onEditTeacherProgram}
+              onDelete={onDeleteProgram}
+            />
+          </Stack>
+        </Stack>
+      </CardContent>
+    </Card>
   )
 }

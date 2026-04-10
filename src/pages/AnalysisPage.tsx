@@ -1,5 +1,10 @@
+import AnalyticsRoundedIcon from '@mui/icons-material/AnalyticsRounded'
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import PrintRoundedIcon from '@mui/icons-material/PrintRounded'
+import { Box, Button } from '@mui/material'
+
 import { AnalysisBoard } from '../components/AnalysisBoard'
-import { AppStep, type LessonProgressEntry, type ManagedStudent } from '../types'
+import { type AppStep, type LessonProgressEntry, type ManagedStudent } from '../types'
 
 interface AnalysisPageProps {
   student: ManagedStudent | null
@@ -29,7 +34,7 @@ export function AnalysisPage({
   onBack,
 }: AnalysisPageProps) {
   return (
-    <section>
+    <Box sx={{ display: 'grid', gap: 3 }}>
       <AnalysisBoard
         student={student}
         programCount={programCount}
@@ -40,17 +45,17 @@ export function AnalysisPage({
         emptyMessage={emptyMessage}
       />
 
-      <div className="actions no-print">
-        <button type="button" className="light" onClick={onSaveAnalysis}>
+      <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }} className="no-print">
+        <Button variant="outlined" startIcon={<AnalyticsRoundedIcon />} onClick={onSaveAnalysis}>
           Analizi Kaydet
-        </button>
-        <button type="button" className="primary" onClick={onPrintAnalysis}>
+        </Button>
+        <Button variant="contained" startIcon={<PrintRoundedIcon />} onClick={onPrintAnalysis}>
           Yazdır / PDF
-        </button>
-        <button type="button" className="secondary" onClick={() => onBack(analysisReturnStep || AppStep.Editor)}>
+        </Button>
+        <Button variant="text" startIcon={<ArrowBackRoundedIcon />} onClick={() => onBack(analysisReturnStep)}>
           Programa Dön
-        </button>
-      </div>
-    </section>
+        </Button>
+      </Box>
+    </Box>
   )
 }

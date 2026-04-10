@@ -289,6 +289,7 @@ export function useProgramDraft() {
     calendarViewDate,
     calendarRange,
     setCalendarOpen,
+    setCalendarRange,
     hydrateDraft,
     openCalendar,
     selectCalendarDate,

@@ -1,5 +1,11 @@
 import type { Dispatch, SetStateAction } from 'react'
 
+import AnalyticsRoundedIcon from '@mui/icons-material/AnalyticsRounded'
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import PrintRoundedIcon from '@mui/icons-material/PrintRounded'
+import SaveRoundedIcon from '@mui/icons-material/SaveRounded'
+import { Alert, Box, Button, Card, CardContent, TextField, Typography } from '@mui/material'
+
 import { DayCard } from '../components/DayCard'
 import { ProgramMetaHeader } from '../components/ProgramMetaHeader'
 import { QuestionTrackerTable } from '../components/QuestionTrackerTable'
@@ -48,7 +54,7 @@ export function EditorPage({
   const isTeacherMode = currentRole === UserRole.Teacher
 
   return (
-    <section>
+    <Box sx={{ display: 'grid', gap: 3 }}>
       <ProgramMetaHeader
         schoolName={draft.schoolName}
         student={draft.student}
@@ -57,7 +63,7 @@ export function EditorPage({
         end={draft.end}
       />
 
-      <div className="week-layout">
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', xl: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5, alignItems: 'start' }}>
         {draft.days.map((day, dayIndex) => (
           <DayCard
             key={day.title}
@@ -72,74 +78,66 @@ export function EditorPage({
         ))}
 
         {draft.days.length ? (
-          <div className="notes-card">
-            <div className="notes-header">Çalışma Alanı</div>
+          <Card variant="outlined" sx={{ borderRadius: 4 }}>
+            <CardContent>
+              <Box sx={{ display: 'grid', gap: 2.5 }}>
+                <Box>
+                  <Typography variant="h6" sx={{ mb: 1 }}>Çalışma Alanı</Typography>
+                  <Typography variant="body2" color="text.secondary">Haftalık özeti görün ve programa dair notlarınızı ekleyin.</Typography>
+                </Box>
 
-            <div className="notes-body">
-              <div className="summary-panel">
-                <div className="summary-kicker">Ders Özeti</div>
-                <div className="summary-box">
-                  {weeklySummary.length ? (
-                    weeklySummary.map((item) => (
-                      <div key={item.lesson}>
-                        {item.lesson}: {item.count} ders saati
-                      </div>
-                    ))
-                  ) : (
-                    'Henüz ders seçilmedi'
-                  )}
-                </div>
-                <div className="hint">Seçilen derslerin toplam ders saati burada düzenli bir özet olarak görünür.</div>
-              </div>
+                <Card variant="outlined" sx={{ borderRadius: 3, bgcolor: 'grey.50' }}>
+                  <CardContent>
+                    <Typography variant="overline" color="text.secondary">Ders Özeti</Typography>
+                    <Box sx={{ display: 'grid', gap: 0.75, mt: 1 }}>
+                      {weeklySummary.length ? weeklySummary.map((item) => (
+                        <Typography key={item.lesson}>{item.lesson}: {item.count} ders saati</Typography>
+                      )) : <Typography color="text.secondary">Henüz ders seçilmedi.</Typography>}
+                    </Box>
+                  </CardContent>
+                </Card>
 
-              <div className="notes-panel">
-                <label htmlFor="weeklyNotes">Programa dair notlar</label>
-                <textarea
-                  id="weeklyNotes"
-                  rows={6}
+                <TextField
+                  label="Programa dair notlar"
                   value={draft.notes}
-                  placeholder="Hedefleriniz, önemli hatırlatmalarınız ve değerlendirme notlarınız..."
-                  onChange={(event) => {
-                    setDraft((current) => ({ ...current, notes: event.target.value }))
-                  }}
-                ></textarea>
-              </div>
-            </div>
-          </div>
+                  onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))}
+                  multiline
+                  minRows={8}
+                  fullWidth
+                />
+              </Box>
+            </CardContent>
+          </Card>
         ) : null}
-      </div>
+      </Box>
 
-      {draft.includeQuestionTracker && questionTrackerRows.length ? (
-        <QuestionTrackerTable rows={questionTrackerRows} />
-      ) : null}
+      {draft.includeQuestionTracker && questionTrackerRows.length ? <QuestionTrackerTable rows={questionTrackerRows} /> : null}
 
-      {saveFeedback ? (
-        <div className={`save-feedback no-print is-${saveFeedback.type}`}>{saveFeedback.message}</div>
-      ) : null}
+      {saveFeedback ? <Alert severity={saveFeedback.type === 'success' ? 'success' : 'error'}>{saveFeedback.message}</Alert> : null}
 
-      <div className="actions no-print">
+      <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }} className="no-print">
         {!isStudentMode ? (
-          <button type="button" className="secondary" onClick={onGoBack}>
+          <Button variant="outlined" startIcon={<ArrowBackRoundedIcon />} onClick={onGoBack}>
             Geri
-          </button>
+          </Button>
         ) : null}
 
         {isTeacherMode ? (
-          <button type="button" className="light" onClick={onOpenAnalysis}>
+          <Button variant="outlined" startIcon={<AnalyticsRoundedIcon />} onClick={onOpenAnalysis}>
             Analizi Gör
-          </button>
+          </Button>
         ) : null}
 
         {!isStudentMode ? (
-          <button type="button" className="light" onClick={onSaveProgram}>
+          <Button variant="outlined" startIcon={<SaveRoundedIcon />} onClick={onSaveProgram}>
             Programı Kaydet
-          </button>
+          </Button>
         ) : null}
 
-        <button type="button" className="primary" onClick={onPrintProgram}>
+        <Button variant="contained" startIcon={<PrintRoundedIcon />} onClick={onPrintProgram}>
           Yazdır / PDF
-        </button>
-      </div>
-    </section>
+        </Button>
+      </Box>
+    </Box>
   )
 }

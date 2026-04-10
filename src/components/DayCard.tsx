@@ -1,3 +1,20 @@
+import AddRoundedIcon from '@mui/icons-material/AddRounded'
+import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded'
+import {
+  Box,
+  Card,
+  CardContent,
+  IconButton,
+  MenuItem,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+} from '@mui/material'
+
 import { STUDY_METHODS, TIME_OPTIONS } from '../lib/program'
 import type { ProgramDay, ProgramRow } from '../types'
 
@@ -21,118 +38,126 @@ export function DayCard({
   onRemoveRow,
 }: DayCardProps) {
   return (
-    <div className="day-card">
-      <div className="day-header">
-        <div className="day-title">{day.title}</div>
+    <Card variant="outlined" sx={{ borderRadius: 4 }}>
+      <CardContent sx={{ p: 0 }}>
+        <Box sx={{ px: 2, py: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+            {day.title}
+          </Typography>
 
-        <div className="controls no-print">
-          <button type="button" className="icon-btn" onClick={() => onRemoveRow(dayIndex)}>
-            −
-          </button>
-          <button type="button" className="icon-btn" onClick={() => onAddRow(dayIndex)}>
-            +
-          </button>
-        </div>
-      </div>
+          <Box sx={{ display: 'flex', gap: 0.5 }} className="no-print">
+            <IconButton size="small" onClick={() => onRemoveRow(dayIndex)}>
+              <RemoveRoundedIcon fontSize="small" />
+            </IconButton>
+            <IconButton size="small" onClick={() => onAddRow(dayIndex)}>
+              <AddRoundedIcon fontSize="small" />
+            </IconButton>
+          </Box>
+        </Box>
 
-      <table className="day-table">
-        <thead>
-          <tr>
-            <th style={{ width: 58 }}>Saat</th>
-            <th style={{ width: 92 }}>Ders</th>
-            <th>Konu</th>
-            <th style={{ width: 88 }}>Yöntem</th>
-          </tr>
-        </thead>
+        <Table size="small">
+          <TableHead>
+            <TableRow>
+              <TableCell sx={{ width: 120 }}>Saat</TableCell>
+              <TableCell sx={{ width: 160 }}>Ders</TableCell>
+              <TableCell>Konu</TableCell>
+              <TableCell sx={{ width: 180 }}>Yöntem</TableCell>
+            </TableRow>
+          </TableHead>
 
-        <tbody>
-          {day.rows.map((row, rowIndex) => {
-            const topics = getTopicsForLesson(row.lesson)
+          <TableBody>
+            {day.rows.map((row, rowIndex) => {
+              const topics = getTopicsForLesson(row.lesson)
 
-            return (
-              <tr key={`${day.title}-${rowIndex}`}>
-                <td>
-                  <select
-                    value={row.time}
-                    onChange={(event) => {
-                      onRowChange(dayIndex, rowIndex, 'time', event.target.value)
-                    }}
-                  >
-                    <option value=""></option>
-                    {TIME_OPTIONS.map((time) => (
-                      <option key={time} value={time}>
-                        {time}
-                      </option>
-                    ))}
-                  </select>
-                </td>
+              return (
+                <TableRow key={`${day.title}-${rowIndex}`}>
+                  <TableCell>
+                    <TextField
+                      select
+                      size="small"
+                      value={row.time}
+                      onChange={(event) => onRowChange(dayIndex, rowIndex, 'time', event.target.value)}
+                      fullWidth
+                    >
+                      <MenuItem value=""></MenuItem>
+                      {TIME_OPTIONS.map((time) => (
+                        <MenuItem key={time} value={time}>
+                          {time}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  </TableCell>
 
-                <td>
-                  <select
-                    value={row.lesson}
-                    onChange={(event) => {
-                      onRowChange(dayIndex, rowIndex, 'lesson', event.target.value)
-                    }}
-                  >
-                    <option value=""></option>
-                    {lessons.map((lesson) => (
-                      <option key={lesson} value={lesson}>
-                        {lesson}
-                      </option>
-                    ))}
-                  </select>
-                </td>
+                  <TableCell>
+                    <TextField
+                      select
+                      size="small"
+                      value={row.lesson}
+                      onChange={(event) => onRowChange(dayIndex, rowIndex, 'lesson', event.target.value)}
+                      fullWidth
+                    >
+                      <MenuItem value=""></MenuItem>
+                      {lessons.map((lesson) => (
+                        <MenuItem key={lesson} value={lesson}>
+                          {lesson}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  </TableCell>
 
-                <td>
-                  <select
-                    value={row.topic}
-                    onChange={(event) => {
-                      onRowChange(dayIndex, rowIndex, 'topic', event.target.value)
-                    }}
-                  >
-                    <option value=""></option>
-                    {topics.map((topic) => (
-                      <option key={topic} value={topic}>
-                        {topic}
-                      </option>
-                    ))}
-                  </select>
-                </td>
+                  <TableCell>
+                    <TextField
+                      select
+                      size="small"
+                      value={row.topic}
+                      onChange={(event) => onRowChange(dayIndex, rowIndex, 'topic', event.target.value)}
+                      fullWidth
+                    >
+                      <MenuItem value=""></MenuItem>
+                      {topics.map((topic) => (
+                        <MenuItem key={topic} value={topic}>
+                          {topic}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  </TableCell>
 
-                <td>
-                  <select
-                    value={row.method}
-                    onChange={(event) => {
-                      onRowChange(dayIndex, rowIndex, 'method', event.target.value)
-                    }}
-                  >
-                    <option value=""></option>
-                    {STUDY_METHODS.map((method) => (
-                      <option key={method} value={method}>
-                        {method}
-                      </option>
-                    ))}
-                  </select>
+                  <TableCell>
+                    <Box sx={{ display: 'grid', gap: 1 }}>
+                      <TextField
+                        select
+                        size="small"
+                        value={row.method}
+                        onChange={(event) => onRowChange(dayIndex, rowIndex, 'method', event.target.value)}
+                        fullWidth
+                      >
+                        <MenuItem value=""></MenuItem>
+                        {STUDY_METHODS.map((method) => (
+                          <MenuItem key={method} value={method}>
+                            {method}
+                          </MenuItem>
+                        ))}
+                      </TextField>
 
-                  {row.method === 'Soru Çözümü' ? (
-                    <input
-                      className="question-count"
-                      type="number"
-                      min="1"
-                      step="1"
-                      placeholder="Soru"
-                      value={row.questionCount}
-                      onChange={(event) => {
-                        onRowChange(dayIndex, rowIndex, 'questionCount', event.target.value)
-                      }}
-                    />
-                  ) : null}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-    </div>
+                      {row.method === 'Soru Çözümü' ? (
+                        <TextField
+                          type="number"
+                          size="small"
+                          value={row.questionCount}
+                          placeholder="Soru sayısı"
+                          slotProps={{ htmlInput: { min: 1, step: 1 } }}
+                          onChange={(event) => onRowChange(dayIndex, rowIndex, 'questionCount', event.target.value)}
+                          fullWidth
+                        />
+                      ) : null}
+                    </Box>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
   )
 }

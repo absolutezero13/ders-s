@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { Box, Card, CardContent, Checkbox, Chip, LinearProgress, MenuItem, Paper, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material'
 
 import { buildAnalysisMeta, formatAnalysisDate } from '../lib/analysis'
 import type { LessonProgressEntry, ManagedStudent } from '../types'
@@ -13,54 +13,18 @@ interface AnalysisBoardProps {
   emptyMessage: string
 }
 
-type LessonStyleVars = CSSProperties & {
-  '--lesson-accent': string
-  '--lesson-soft': string
-  '--lesson-border': string
-  '--lesson-badge-bg': string
-  '--lesson-badge-text': string
-}
-
-const getLessonColorPalette = (lessonName: string) => {
+const getLessonColor = (lessonName: string) => {
   const lesson = lessonName.toLocaleLowerCase('tr-TR')
 
-  if (/matematik|geometri/.test(lesson)) {
-    return { accent: '#2563eb', soft: '#eff6ff', border: '#bfdbfe', badgeBg: '#dbeafe', badgeText: '#1d4ed8' }
-  }
-
-  if (/türkçe|edebiyat/.test(lesson)) {
-    return { accent: '#ea580c', soft: '#fff7ed', border: '#fdba74', badgeBg: '#ffedd5', badgeText: '#c2410c' }
-  }
-
-  if (/fizik/.test(lesson)) {
-    return { accent: '#0f766e', soft: '#f0fdfa', border: '#99f6e4', badgeBg: '#ccfbf1', badgeText: '#115e59' }
-  }
-
-  if (/kimya/.test(lesson)) {
-    return { accent: '#0e7490', soft: '#ecfeff', border: '#a5f3fc', badgeBg: '#cffafe', badgeText: '#155e75' }
-  }
-
-  if (/biyoloji/.test(lesson)) {
-    return { accent: '#15803d', soft: '#f0fdf4', border: '#86efac', badgeBg: '#dcfce7', badgeText: '#166534' }
-  }
-
-  if (/tarih/.test(lesson)) {
-    return { accent: '#b45309', soft: '#fffbeb', border: '#fcd34d', badgeBg: '#fef3c7', badgeText: '#92400e' }
-  }
-
-  if (/coğrafya/.test(lesson)) {
-    return { accent: '#92400e', soft: '#fff7ed', border: '#fdba74', badgeBg: '#ffedd5', badgeText: '#9a3412' }
-  }
-
-  if (/ingilizce/.test(lesson)) {
-    return { accent: '#0891b2', soft: '#ecfeff', border: '#a5f3fc', badgeBg: '#cffafe', badgeText: '#0e7490' }
-  }
-
-  if (/din|felsefe/.test(lesson)) {
-    return { accent: '#475467', soft: '#f8fafc', border: '#cbd5e1', badgeBg: '#e2e8f0', badgeText: '#334155' }
-  }
-
-  return { accent: '#2e90fa', soft: '#eef4ff', border: '#bfd6ff', badgeBg: '#dbeafe', badgeText: '#1d4ed8' }
+  if (/matematik|geometri/.test(lesson)) return '#2563eb'
+  if (/türkçe|edebiyat/.test(lesson)) return '#ea580c'
+  if (/fizik/.test(lesson)) return '#0f766e'
+  if (/kimya/.test(lesson)) return '#0891b2'
+  if (/biyoloji/.test(lesson)) return '#15803d'
+  if (/tarih/.test(lesson)) return '#b45309'
+  if (/coğrafya/.test(lesson)) return '#92400e'
+  if (/ingilizce/.test(lesson)) return '#7c3aed'
+  return '#1d4ed8'
 }
 
 export function AnalysisBoard({
@@ -73,9 +37,7 @@ export function AnalysisBoard({
   emptyMessage,
 }: AnalysisBoardProps) {
   const lessonNames = lessons.map((lesson) => lesson.lesson)
-  const visibleLessons = selectedLesson
-    ? lessons.filter((lesson) => lesson.lesson === selectedLesson)
-    : lessons
+  const visibleLessons = selectedLesson ? lessons.filter((lesson) => lesson.lesson === selectedLesson) : lessons
   const allTopics = visibleLessons.flatMap((lesson) => lesson.topics)
   const overallCoverageRate = allTopics.length
     ? Math.round(allTopics.reduce((sum, topic) => sum + topic.progressRate, 0) / allTopics.length)
@@ -84,174 +46,146 @@ export function AnalysisBoard({
   const metaText = student ? buildAnalysisMeta(student, selectedLesson) : emptyMessage
 
   return (
-    <>
-      <div className="analysis-hero">
-        <div>
-          <h2>Öğrenci İlerleme Analizi</h2>
-          <p>{metaText}</p>
-        </div>
+    <Box sx={{ display: 'grid', gap: 3 }}>
+      <Card variant="outlined" sx={{ borderRadius: 4 }}>
+        <CardContent>
+          <Box sx={{ display: 'grid', gap: 2.5 }}>
+            <Box sx={{ display: 'grid', gap: 1 }}>
+              <Typography variant="h4" sx={{ fontSize: { xs: 28, md: 34 } }}>Öğrenci İlerleme Analizi</Typography>
+              <Typography color="text.secondary">{metaText}</Typography>
+            </Box>
 
-        <div className="analysis-filter">
-          <label htmlFor="analysisLessonSelect">Ders Seç</label>
-          <select
-            id="analysisLessonSelect"
-            value={selectedLesson}
-            onChange={(event) => {
-              onLessonChange(event.target.value)
-            }}
-          >
-            <option value="">Tüm Dersler</option>
-            {lessonNames.map((lesson) => (
-              <option key={lesson} value={lesson}>
-                {lesson}
-              </option>
-            ))}
-          </select>
-        </div>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '320px 1fr' }, gap: 2, alignItems: 'start' }}>
+              <TextField select label="Ders Filtresi" value={selectedLesson} onChange={(event) => onLessonChange(event.target.value)} fullWidth>
+                <MenuItem value="">Tüm Dersler</MenuItem>
+                {lessonNames.map((lesson) => <MenuItem key={lesson} value={lesson}>{lesson}</MenuItem>)}
+              </TextField>
 
-        {student && visibleLessons.length ? (
-          <div className="progress-summary">
-            <div className="progress-stat">
-              <strong>{programCount}</strong>
-              <span>Kayıtlı Program</span>
-            </div>
-            <div className="progress-stat">
-              <strong>%{overallCoverageRate}</strong>
-              <span>Genel İlerleme</span>
-            </div>
-            <div className="progress-stat">
-              <strong>{totalQuestions}</strong>
-              <span>Toplam Soru</span>
-            </div>
-            <div className="progress-stat">
-              <strong>{visibleLessons.length}</strong>
-              <span>Takip Edilen Ders</span>
-            </div>
-          </div>
-        ) : null}
-      </div>
+              {student && visibleLessons.length ? (
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', xl: 'repeat(4, 1fr)' }, gap: 1.5 }}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                    <Typography variant="overline" color="text.secondary">Kayıtlı Program</Typography>
+                    <Typography variant="h5">{programCount}</Typography>
+                  </Paper>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                    <Typography variant="overline" color="text.secondary">Genel İlerleme</Typography>
+                    <Typography variant="h5">%{overallCoverageRate}</Typography>
+                  </Paper>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                    <Typography variant="overline" color="text.secondary">Toplam Soru</Typography>
+                    <Typography variant="h5">{totalQuestions}</Typography>
+                  </Paper>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                    <Typography variant="overline" color="text.secondary">Takip Edilen Ders</Typography>
+                    <Typography variant="h5">{visibleLessons.length}</Typography>
+                  </Paper>
+                </Box>
+              ) : null}
+            </Box>
+          </Box>
+        </CardContent>
+      </Card>
 
       {student && visibleLessons.length ? (
-        <div className="analysis-board">
+        <Box sx={{ display: 'grid', gap: 2.5 }}>
           {visibleLessons.map((lesson) => {
-            const palette = getLessonColorPalette(lesson.lesson)
-            const lessonStyle: LessonStyleVars = {
-              '--lesson-accent': palette.accent,
-              '--lesson-soft': palette.soft,
-              '--lesson-border': palette.border,
-              '--lesson-badge-bg': palette.badgeBg,
-              '--lesson-badge-text': palette.badgeText,
-            }
+            const accent = getLessonColor(lesson.lesson)
 
             return (
-              <div key={lesson.lesson} className="analysis-lesson" style={lessonStyle}>
-                <div className="analysis-lesson-top">
-                  <div>
-                    <h3>{lesson.lesson}</h3>
-                    <div className="mini-muted">
-                      {lesson.completedTopicCount} / {lesson.topics.length} konuya temas edildi
-                    </div>
-                  </div>
+              <Card key={lesson.lesson} variant="outlined" sx={{ borderRadius: 4, borderTop: `4px solid ${accent}` }}>
+                <CardContent>
+                  <Box sx={{ display: 'grid', gap: 2 }}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', gap: 1.5 }}>
+                      <Box>
+                        <Typography variant="h6">{lesson.lesson}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {lesson.completedTopicCount} / {lesson.topics.length} konuya temas edildi
+                        </Typography>
+                      </Box>
+                      <Chip label={`%${lesson.lessonRate} ilerleme`} sx={{ bgcolor: `${accent}15`, color: accent, fontWeight: 700 }} />
+                    </Box>
 
-                  <div className="progress-badge">%{lesson.lessonRate} ilerleme</div>
-                </div>
+                    <LinearProgress variant="determinate" value={lesson.lessonRate} sx={{ height: 10, borderRadius: 999 }} />
 
-                <div className="progress-meter">
-                  <span style={{ width: `${Math.max(lesson.lessonRate, lesson.lessonRate ? 6 : 0)}%` }}></span>
-                </div>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', xl: 'repeat(4, 1fr)' }, gap: 1.5 }}>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                        <Typography variant="overline" color="text.secondary">Çözülen Soru</Typography>
+                        <Typography variant="h6">{lesson.totalQuestionCount}</Typography>
+                      </Paper>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                        <Typography variant="overline" color="text.secondary">Toplam Konu</Typography>
+                        <Typography variant="h6">{lesson.topics.length}</Typography>
+                      </Paper>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                        <Typography variant="overline" color="text.secondary">Çalışılan Konu</Typography>
+                        <Typography variant="h6">{lesson.completedTopicCount}</Typography>
+                      </Paper>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                        <Typography variant="overline" color="text.secondary">Ortalama İlerleme</Typography>
+                        <Typography variant="h6">%{lesson.lessonRate}</Typography>
+                      </Paper>
+                    </Box>
 
-                <div className="progress-meta">
-                  <div>
-                    <strong>{lesson.totalQuestionCount}</strong>
-                    çözülen soru
-                  </div>
-                  <div>
-                    <strong>{lesson.topics.length}</strong>
-                    toplam konu
-                  </div>
-                  <div>
-                    <strong>{lesson.completedTopicCount}</strong>
-                    çalışılan konu
-                  </div>
-                  <div>
-                    <strong>%{lesson.lessonRate}</strong>
-                    ortalama ilerleme
-                  </div>
-                </div>
+                    <Paper variant="outlined" sx={{ overflowX: 'auto', borderRadius: 3 }}>
+                      <Table size="small">
+                        <TableHead>
+                          <TableRow>
+                            <TableCell>Konu</TableCell>
+                            <TableCell>Yöntemler</TableCell>
+                            <TableCell align="center">Soru</TableCell>
+                            <TableCell>Son Çalışma</TableCell>
+                            <TableCell>Bitti</TableCell>
+                            <TableCell>İlerleme</TableCell>
+                          </TableRow>
+                        </TableHead>
 
-                <table className="analysis-topic-table">
-                  <thead>
-                    <tr>
-                      <th>Konu</th>
-                      <th>Yöntemler</th>
-                      <th>Soru</th>
-                      <th>Son Çalışma</th>
-                      <th>Bitti</th>
-                      <th>İlerleme</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {lesson.topics.map((topic) => (
-                      <tr
-                        key={`${lesson.lesson}-${topic.topic}`}
-                        className={[
-                          'analysis-topic-row',
-                          topic.progressRate === 100
-                            ? 'is-complete'
-                            : topic.progressRate === 0
-                              ? 'is-zero'
-                              : 'is-progress',
-                        ].join(' ')}
-                      >
-                        <td>
-                          <strong>{topic.topic}</strong>
-                        </td>
-                        <td>
-                          <div className="analysis-methods">
-                            {Object.entries(topic.methods).map(([method, count]) => (
-                              <span
-                                key={`${topic.topic}-${method}`}
-                                className={`analysis-method-tag${count > 0 ? '' : ' is-empty'}`}
-                              >
-                                {count > 0 ? `${method} x${count}` : method}
-                              </span>
-                            ))}
-                          </div>
-                        </td>
-                        <td>{topic.questionTotal}</td>
-                        <td>{formatAnalysisDate(topic.lastWorkedAt)}</td>
-                        <td>
-                          <label className="analysis-check">
-                            <input
-                              type="checkbox"
-                              checked={topic.isCompleted}
-                              onChange={(event) => {
-                                onToggleCompleted(lesson.lesson, topic.topic, event.target.checked)
-                              }}
-                            />
-                            <span>Bitti</span>
-                          </label>
-                        </td>
-                        <td className="analysis-progress-cell">
-                          <div className="analysis-progress-track">
-                            <span style={{ width: `${Math.max(topic.progressRate, topic.progressRate ? 6 : 0)}%` }}></span>
-                          </div>
-                          %{topic.progressRate}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                        <TableBody>
+                          {lesson.topics.map((topic) => (
+                            <TableRow key={`${lesson.lesson}-${topic.topic}`} sx={{ bgcolor: topic.progressRate === 100 ? 'success.50' : undefined }}>
+                              <TableCell sx={{ fontWeight: 700 }}>{topic.topic}</TableCell>
+                              <TableCell>
+                                <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap' }}>
+                                  {Object.entries(topic.methods).map(([method, count]) => (
+                                    <Chip
+                                      key={`${topic.topic}-${method}`}
+                                      size="small"
+                                      label={count > 0 ? `${method} x${count}` : method}
+                                      variant={count > 0 ? 'filled' : 'outlined'}
+                                      sx={count > 0 ? { bgcolor: `${accent}15`, color: accent } : undefined}
+                                    />
+                                  ))}
+                                </Box>
+                              </TableCell>
+                              <TableCell align="center">{topic.questionTotal}</TableCell>
+                              <TableCell>{formatAnalysisDate(topic.lastWorkedAt)}</TableCell>
+                              <TableCell>
+                                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                                  <Checkbox checked={topic.isCompleted} onChange={(event) => onToggleCompleted(lesson.lesson, topic.topic, event.target.checked)} />
+                                  <Typography variant="body2">Bitti</Typography>
+                                </Box>
+                              </TableCell>
+                              <TableCell sx={{ minWidth: 180 }}>
+                                <Box sx={{ display: 'grid', gap: 0.75 }}>
+                                  <LinearProgress variant="determinate" value={topic.progressRate} sx={{ height: 8, borderRadius: 999 }} />
+                                  <Typography variant="body2" color="text.secondary">%{topic.progressRate}</Typography>
+                                </Box>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </Paper>
+                  </Box>
+                </CardContent>
+              </Card>
             )
           })}
-        </div>
+        </Box>
       ) : (
-        <div className="analysis-board">
-          <div className="progress-empty">{emptyMessage}</div>
-        </div>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 4 }}>
+          <Typography color="text.secondary">{emptyMessage}</Typography>
+        </Paper>
       )}
-    </>
+    </Box>
   )
 }

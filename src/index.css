@@ -6,12 +6,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: 'Segoe UI', 'Aptos', Arial, sans-serif;
-  color: #1e2430;
-  background:
-    radial-gradient(circle at top left, rgba(199, 154, 59, 0.18), transparent 26%),
-    radial-gradient(circle at top right, rgba(31, 95, 139, 0.16), transparent 24%),
-    linear-gradient(180deg, #f5f7fb 0%, #eef2f8 52%, #e9edf4 100%);
+  background: #f3f6fb;
 }
 
 a {

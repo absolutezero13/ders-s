@@ -1,5 +1,22 @@
 import type { Dispatch, SetStateAction } from 'react'
 
+import AnalyticsRoundedIcon from '@mui/icons-material/AnalyticsRounded'
+import DeleteForeverRoundedIcon from '@mui/icons-material/DeleteForeverRounded'
+import EventRoundedIcon from '@mui/icons-material/EventRounded'
+import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded'
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  FormControlLabel,
+  MenuItem,
+  TextField,
+  Typography,
+} from '@mui/material'
+
 import { ProgramsList } from '../components/ProgramsList'
 import { formatDateTR } from '../lib/date'
 import { EDUCATION_LEVEL_OPTIONS, EDUCATION_LEVELS, STUDY_FIELD_OPTIONS } from '../data/legacy'
@@ -43,254 +60,221 @@ export function SetupPage({
   onEditTeacherProgram,
 }: SetupPageProps) {
   return (
-    <section>
-      <div className="grid-2">
-        <div className="card">
-          <h2 className="step-title">Öğrenci Bilgileri</h2>
+    <Box sx={{ display: 'grid', gap: 3 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.15fr 0.85fr' }, gap: 3 }}>
+        <Card variant="outlined" sx={{ borderRadius: 4 }}>
+          <CardContent>
+            <Box sx={{ display: 'grid', gap: 2 }}>
+              <Box>
+                <Typography variant="h5" sx={{ mb: 1 }}>Program Kurulumu</Typography>
+                <Typography color="text.secondary">Öğrenci bilgilerini, düzeyini ve çalışma kapsamını belirleyin.</Typography>
+              </Box>
 
-          <div className="field">
-            <label htmlFor="schoolName">Okul Adı (İsteğe Bağlı)</label>
-            <input
-              id="schoolName"
-              value={draft.schoolName}
-              onChange={(event) => {
-                setDraft((current) => ({ ...current, schoolName: event.target.value }))
-              }}
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="teacher">Öğretmen Adı Soyadı (İsteğe Bağlı)</label>
-            <input
-              id="teacher"
-              value={draft.teacher}
-              placeholder="Öğretmen adını yazabilirsiniz"
-              onChange={(event) => {
-                setDraft((current) => ({ ...current, teacher: event.target.value }))
-              }}
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="student">Öğrenci Adı Soyadı (İsteğe Bağlı)</label>
-            <input
-              id="student"
-              value={draft.student}
-              placeholder="Öğrenci adını yazabilirsiniz"
-              onChange={(event) => {
-                setDraft((current) => ({ ...current, student: event.target.value }))
-              }}
-            />
-          </div>
-
-          <div className="field">
-            <label htmlFor="educationLevel">Kademe</label>
-            <select
-              id="educationLevel"
-              value={draft.educationLevel}
-              onChange={(event) => {
-                setDraft((current) => ({
-                  ...current,
-                  educationLevel: event.target.value as ProgramDraft['educationLevel'],
-                  classLevel: '',
-                  examTrack: '',
-                  studyField: '',
-                }))
-              }}
-            >
-              <option value="">Kademe seçiniz</option>
-              {EDUCATION_LEVEL_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {draft.educationLevel !== EducationLevel.Undergraduate ? (
-            <div className="field">
-              <label htmlFor="classLevel">Sınıf</label>
-              <select
-                id="classLevel"
-                value={draft.classLevel}
-                onChange={(event) => {
-                  setDraft((current) => ({
-                    ...current,
-                    classLevel: event.target.value,
-                    examTrack: current.classLevel !== event.target.value ? '' : current.examTrack,
-                    studyField: current.classLevel !== event.target.value ? '' : current.studyField,
-                  }))
-                }}
-              >
-                <option value="">{draft.educationLevel ? 'Sınıf seçiniz' : 'Önce kademe seçiniz'}</option>
-                {(draft.educationLevel ? EDUCATION_LEVELS[draft.educationLevel] ?? [] : []).map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : null}
-
-          {(draft.educationLevel === EducationLevel.Undergraduate || draft.classLevel === '12. Sınıf') ? (
-            <div className="field">
-              <label htmlFor="examTrack">{draft.educationLevel === EducationLevel.Undergraduate ? 'Sınav' : '12. Sınıf Alanı'}</label>
-              <select
-                id="examTrack"
-                value={draft.examTrack}
-                onChange={(event) => {
-                  setDraft((current) => ({
-                    ...current,
-                    examTrack: event.target.value as ProgramDraft['examTrack'],
-                    studyField:
-                      event.target.value === ExamTrack.AYT || event.target.value === ExamTrack.TYTAndAYT
-                        ? current.studyField
-                        : '',
-                  }))
-                }}
-              >
-                <option value="">{draft.educationLevel === EducationLevel.Undergraduate ? 'Sınav seçiniz' : 'Alan seçiniz'}</option>
-                {(draft.educationLevel === EducationLevel.Undergraduate
-                  ? [ExamTrack.KPSSB, ExamTrack.MEBAGS]
-                  : [ExamTrack.TYT, ExamTrack.AYT, ExamTrack.TYTAndAYT]).map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : null}
-
-          {draft.educationLevel !== EducationLevel.Undergraduate && (draft.examTrack === ExamTrack.AYT || draft.examTrack === ExamTrack.TYTAndAYT) ? (
-            <div className="field">
-              <label htmlFor="studyField">Alan</label>
-              <select
-                id="studyField"
-                value={draft.studyField}
-                onChange={(event) => {
-                  setDraft((current) => ({ ...current, studyField: event.target.value as ProgramDraft['studyField'] }))
-                }}
-              >
-                <option value="">Alan seçiniz</option>
-                {STUDY_FIELD_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : null}
-
-          <div className="field checkbox-field">
-            <label>
-              <input
-                type="checkbox"
-                checked={draft.includeQuestionTracker}
-                onChange={(event) => {
-                  setDraft((current) => ({
-                    ...current,
-                    includeQuestionTracker: event.target.checked,
-                  }))
-                }}
+              <TextField
+                label="Okul Adı"
+                value={draft.schoolName}
+                onChange={(event) => setDraft((current) => ({ ...current, schoolName: event.target.value }))}
+                fullWidth
               />
-              Soru takip çizelgesi istiyorum
-            </label>
-          </div>
-        </div>
 
-        <div className="card">
-          <h2 className="step-title">Tarih Aralığı</h2>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
+                <TextField
+                  label="Öğretmen Adı Soyadı"
+                  value={draft.teacher}
+                  onChange={(event) => setDraft((current) => ({ ...current, teacher: event.target.value }))}
+                  fullWidth
+                />
 
-          <div className="field">
-            <label htmlFor="dateText">Tarih Aralığı Seçimi</label>
-            <button type="button" className="picker-trigger no-print" onClick={onOpenCalendar}>
-              <input
-                id="dateText"
-                readOnly
+                <TextField
+                  label="Öğrenci Adı Soyadı"
+                  value={draft.student}
+                  onChange={(event) => setDraft((current) => ({ ...current, student: event.target.value }))}
+                  fullWidth
+                />
+              </Box>
+
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
+                <TextField
+                  select
+                  label="Kademe"
+                  value={draft.educationLevel}
+                  onChange={(event) => {
+                    setDraft((current) => ({
+                      ...current,
+                      educationLevel: event.target.value as ProgramDraft['educationLevel'],
+                      classLevel: '',
+                      examTrack: '',
+                      studyField: '',
+                    }))
+                  }}
+                  fullWidth
+                >
+                  <MenuItem value="">Kademe seçiniz</MenuItem>
+                  {EDUCATION_LEVEL_OPTIONS.map((option) => (
+                    <MenuItem key={option} value={option}>{option}</MenuItem>
+                  ))}
+                </TextField>
+
+                {draft.educationLevel !== EducationLevel.Undergraduate ? (
+                  <TextField
+                    select
+                    label="Sınıf"
+                    value={draft.classLevel}
+                    onChange={(event) => {
+                      setDraft((current) => ({
+                        ...current,
+                        classLevel: event.target.value,
+                        examTrack: current.classLevel !== event.target.value ? '' : current.examTrack,
+                        studyField: current.classLevel !== event.target.value ? '' : current.studyField,
+                      }))
+                    }}
+                    fullWidth
+                  >
+                    <MenuItem value="">{draft.educationLevel ? 'Sınıf seçiniz' : 'Önce kademe seçiniz'}</MenuItem>
+                    {(draft.educationLevel ? EDUCATION_LEVELS[draft.educationLevel] ?? [] : []).map((option) => (
+                      <MenuItem key={option} value={option}>{option}</MenuItem>
+                    ))}
+                  </TextField>
+                ) : (
+                  <Box />
+                )}
+              </Box>
+
+              {(draft.educationLevel === EducationLevel.Undergraduate || draft.classLevel === '12. Sınıf') ? (
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 2 }}>
+                  <TextField
+                    select
+                    label={draft.educationLevel === EducationLevel.Undergraduate ? 'Sınav' : '12. Sınıf Alanı'}
+                    value={draft.examTrack}
+                    onChange={(event) => {
+                      setDraft((current) => ({
+                        ...current,
+                        examTrack: event.target.value as ProgramDraft['examTrack'],
+                        studyField:
+                          event.target.value === ExamTrack.AYT || event.target.value === ExamTrack.TYTAndAYT
+                            ? current.studyField
+                            : '',
+                      }))
+                    }}
+                    fullWidth
+                  >
+                    <MenuItem value="">{draft.educationLevel === EducationLevel.Undergraduate ? 'Sınav seçiniz' : 'Alan seçiniz'}</MenuItem>
+                    {(draft.educationLevel === EducationLevel.Undergraduate
+                      ? [ExamTrack.KPSSB, ExamTrack.MEBAGS]
+                      : [ExamTrack.TYT, ExamTrack.AYT, ExamTrack.TYTAndAYT]).map((option) => (
+                      <MenuItem key={option} value={option}>{option}</MenuItem>
+                    ))}
+                  </TextField>
+
+                  {draft.educationLevel !== EducationLevel.Undergraduate && (draft.examTrack === ExamTrack.AYT || draft.examTrack === ExamTrack.TYTAndAYT) ? (
+                    <TextField
+                      select
+                      label="Alan"
+                      value={draft.studyField}
+                      onChange={(event) => setDraft((current) => ({ ...current, studyField: event.target.value as ProgramDraft['studyField'] }))}
+                      fullWidth
+                    >
+                      <MenuItem value="">Alan seçiniz</MenuItem>
+                      {STUDY_FIELD_OPTIONS.map((option) => (
+                        <MenuItem key={option} value={option}>{option}</MenuItem>
+                      ))}
+                    </TextField>
+                  ) : <Box />}
+                </Box>
+              ) : null}
+
+              <FormControlLabel
+                control={<Checkbox checked={draft.includeQuestionTracker} onChange={(event) => setDraft((current) => ({ ...current, includeQuestionTracker: event.target.checked }))} />}
+                label="Soru takip çizelgesi oluştur"
+              />
+            </Box>
+          </CardContent>
+        </Card>
+
+        <Card variant="outlined" sx={{ borderRadius: 4 }}>
+          <CardContent>
+            <Box sx={{ display: 'grid', gap: 2 }}>
+              <Box>
+                <Typography variant="h6" sx={{ mb: 1 }}>Tarih ve Geçiş</Typography>
+                <Typography color="text.secondary">Program aralığını seçin ve düzenleme ekranına geçin.</Typography>
+              </Box>
+
+              <TextField
+                label="Tarih Aralığı"
                 value={draft.start && draft.end ? `${formatDateTR(draft.start)} - ${formatDateTR(draft.end)}` : ''}
                 placeholder="Tarih aralığını seçiniz"
+                slotProps={{ input: { readOnly: true } }}
+                fullWidth
               />
-              <span>Takvim Aç</span>
-            </button>
-          </div>
 
-          <div className="actions">
-            <button type="button" className="primary" onClick={onGoNext}>
-              Devam
-            </button>
-          </div>
+              <Button variant="outlined" startIcon={<EventRoundedIcon />} onClick={onOpenCalendar}>
+                Tarih Seç
+              </Button>
 
-          {showTeacherStudentPicker ? (
-            <div className="mini-card linked-student-card">
-              <h4>Kayıtlı Öğrenci Sekmesi</h4>
-              <div className="mini-muted">
-                Kayıtlı öğrenciyi seçip program ekranına geçmeden doğrudan analiz açabilirsiniz.
-              </div>
+              <Button size="large" variant="contained" onClick={onGoNext}>
+                Devam
+              </Button>
 
-              <div className="field" style={{ marginTop: 10 }}>
-                <label htmlFor="linkedStudentSelect">Kayıtlı Öğrenci Seç</label>
-                <select
-                  id="linkedStudentSelect"
-                  value={selectedStudentId}
-                  onChange={(event) => {
-                    onTeacherStudentChange(event.target.value)
-                  }}
-                >
-                  <option value="">Öğrenci seçiniz</option>
-                  {linkedStudents.map((student) => {
-                    const suffix = student.education_level === EducationLevel.Undergraduate
-                      ? ''
-                      : ` • ${[student.class_level, student.education_level].filter(Boolean).join(' / ')}`
+              {setupError ? <Alert severity="error">{setupError}</Alert> : null}
 
-                    return (
-                      <option key={student.id} value={student.id}>
-                        {student.full_name || 'Öğrenci'}
-                        {suffix}
-                      </option>
-                    )
-                  })}
-                </select>
-              </div>
+              {showTeacherStudentPicker ? (
+                <Card variant="outlined" sx={{ borderRadius: 3, bgcolor: 'grey.50' }}>
+                  <CardContent>
+                    <Box sx={{ display: 'grid', gap: 1.5 }}>
+                      <Box>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Kayıtlı Öğrenci Sekmesi</Typography>
+                        <Typography variant="body2" color="text.secondary">Kayıtlı bir öğrenci seçip doğrudan programlarına veya analizine gidebilirsiniz.</Typography>
+                      </Box>
 
-              <div className="actions" style={{ marginTop: 8 }}>
-                <button type="button" className="light" onClick={onToggleSelectedStudentPrograms}>
-                  {showSelectedStudentPrograms ? 'Önceki Programları Gizle' : 'Önceki Programları Gör'}
-                </button>
-                <button type="button" className="light" onClick={onOpenAnalysis}>
-                  Analize Git
-                </button>
-                <button type="button" className="light" onClick={onDeleteSelectedStudent}>
-                  Kalıcı Sil
-                </button>
-              </div>
+                      <TextField
+                        select
+                        label="Kayıtlı Öğrenci"
+                        value={selectedStudentId}
+                        onChange={(event) => onTeacherStudentChange(event.target.value)}
+                        fullWidth
+                      >
+                        <MenuItem value="">Öğrenci seçiniz</MenuItem>
+                        {linkedStudents.map((student) => {
+                          const suffix = student.education_level === EducationLevel.Undergraduate
+                            ? ''
+                            : ` • ${[student.class_level, student.education_level].filter(Boolean).join(' / ')}`
 
-              {showSelectedStudentPrograms ? (
-                <div className="teacher-student-panel">
-                  <div className="mini-muted">Seçili öğrencinin önceki programları</div>
-                  <div className="link-list">
-                    <ProgramsList
-                      items={sortedTeacherPrograms}
-                      emptyText="Seçili öğrenci için kayıtlı program yok."
-                      onOpen={onOpenTeacherProgram}
-                      onEdit={onEditTeacherProgram}
-                    />
-                  </div>
-                </div>
+                          return (
+                            <MenuItem key={student.id} value={student.id}>
+                              {student.full_name || 'Öğrenci'}{suffix}
+                            </MenuItem>
+                          )
+                        })}
+                      </TextField>
+
+                      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                        <Button variant="outlined" startIcon={<VisibilityRoundedIcon />} onClick={onToggleSelectedStudentPrograms}>
+                          {showSelectedStudentPrograms ? 'Programları Gizle' : 'Programları Gör'}
+                        </Button>
+                        <Button variant="outlined" startIcon={<AnalyticsRoundedIcon />} onClick={onOpenAnalysis}>
+                          Analize Git
+                        </Button>
+                        <Button color="error" variant="text" startIcon={<DeleteForeverRoundedIcon />} onClick={onDeleteSelectedStudent}>
+                          Kalıcı Sil
+                        </Button>
+                      </Box>
+
+                      {showSelectedStudentPrograms ? (
+                        <ProgramsList
+                          items={sortedTeacherPrograms}
+                          emptyText="Seçili öğrenci için kayıtlı program yok."
+                          onOpen={onOpenTeacherProgram}
+                          onEdit={onEditTeacherProgram}
+                        />
+                      ) : null}
+                    </Box>
+                  </CardContent>
+                </Card>
               ) : null}
-            </div>
-          ) : null}
-
-          <div className="error">{setupError}</div>
-        </div>
-      </div>
-
-      <div className="logo-bottom">
-        <div className="prepared-by">
-          <span>Sezer ÖZDEMİR</span>
-          <br />
-          Psikolojik Danışman
-        </div>
-      </div>
-    </section>
+            </Box>
+          </CardContent>
+        </Card>
+      </Box>
+    </Box>
   )
 }

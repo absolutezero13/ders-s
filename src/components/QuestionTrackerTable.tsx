@@ -1,3 +1,5 @@
+import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
+
 import type { QuestionTrackerRow } from '../types'
 
 interface QuestionTrackerTableProps {
@@ -10,41 +12,43 @@ export function QuestionTrackerTable({ rows }: QuestionTrackerTableProps) {
   }
 
   return (
-    <div className="question-tracker-page">
-      <h3 className="tracker-title">Soru Takip Çizelgesi</h3>
-      <p className="tracker-subtitle">
-        Bu alan, programda soru çözümü olarak verilen ödevlerden otomatik oluşur.
-      </p>
+    <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 4 }}>
+      <Typography variant="h6" sx={{ px: 3, pt: 3, fontWeight: 700 }}>
+        Soru Takip Çizelgesi
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ px: 3, pb: 2 }}>
+        Bu tablo, programda soru çözümü olarak planlanan çalışmalar üzerinden otomatik üretilir.
+      </Typography>
 
-      <table className="tracker-table">
-        <thead>
-          <tr>
-            <th style={{ width: 110 }}>Ders</th>
-            <th>Konu</th>
-            <th style={{ width: 72 }}>Hedef Soru</th>
-            <th style={{ width: 62 }}>Çözülen</th>
-            <th style={{ width: 56 }}>Doğru</th>
-            <th style={{ width: 56 }}>Yanlış</th>
-            <th style={{ width: 56 }}>Boş</th>
-            <th style={{ width: 90 }}>Not</th>
-          </tr>
-        </thead>
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell>Ders</TableCell>
+            <TableCell>Konu</TableCell>
+            <TableCell align="center">Hedef</TableCell>
+            <TableCell align="center">Çözülen</TableCell>
+            <TableCell align="center">Doğru</TableCell>
+            <TableCell align="center">Yanlış</TableCell>
+            <TableCell align="center">Boş</TableCell>
+            <TableCell>Not</TableCell>
+          </TableRow>
+        </TableHead>
 
-        <tbody>
+        <TableBody>
           {rows.map((row) => (
-            <tr key={`${row.lesson}-${row.topic}`}>
-              <td>{row.lesson}</td>
-              <td>{row.topic}</td>
-              <td>{row.questionCount}</td>
-              <td className="is-blank"></td>
-              <td className="is-blank"></td>
-              <td className="is-blank"></td>
-              <td className="is-blank"></td>
-              <td className="is-blank"></td>
-            </tr>
+            <TableRow key={`${row.lesson}-${row.topic}`}>
+              <TableCell>{row.lesson}</TableCell>
+              <TableCell>{row.topic}</TableCell>
+              <TableCell align="center">{row.questionCount}</TableCell>
+              <TableCell align="center"></TableCell>
+              <TableCell align="center"></TableCell>
+              <TableCell align="center"></TableCell>
+              <TableCell align="center"></TableCell>
+              <TableCell></TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </TableBody>
+      </Table>
+    </TableContainer>
   )
 }
