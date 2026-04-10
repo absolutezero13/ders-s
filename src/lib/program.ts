@@ -298,27 +298,33 @@ export const buildQuestionTrackerRows = (days: ProgramDay[]): QuestionTrackerRow
   return Array.from(tracker.values())
 }
 
-export const validateSetupDraft = (draft: ProgramDraft) => {
+export const validateSetupDraft = (draft: ProgramDraft, skipEducationCheck = false) => {
   const selectedProgramLevel = getSelectedClassLevel(draft)
 
-  if (!draft.educationLevel || !selectedProgramLevel || !draft.start || !draft.end) {
-    return 'Lütfen tüm alanları doldurun.'
-  }
+  if (skipEducationCheck) {
+    if (!draft.start || !draft.end) {
+      return 'Lütfen başlangıç ve bitiş tarihlerini seçin.'
+    }
+  } else {
+    if (!draft.educationLevel || !selectedProgramLevel || !draft.start || !draft.end) {
+      return 'Lütfen tüm alanları doldurun.'
+    }
 
-  if (draft.educationLevel === EducationLevel.Undergraduate && !draft.examTrack) {
-    return 'Lütfen sınav seçimini yapın.'
-  }
+    if (draft.educationLevel === EducationLevel.Undergraduate && !draft.examTrack) {
+      return 'Lütfen sınav seçimini yapın.'
+    }
 
-  if (draft.classLevel === '12. Sınıf' && !draft.examTrack) {
-    return 'Lütfen 12. sınıf alanını seçin.'
-  }
+    if (draft.classLevel === '12. Sınıf' && !draft.examTrack) {
+      return 'Lütfen 12. sınıf alanını seçin.'
+    }
 
-  if (
-    draft.classLevel === '12. Sınıf'
-    && (draft.examTrack === ExamTrack.AYT || draft.examTrack === ExamTrack.TYTAndAYT)
-    && !draft.studyField
-  ) {
-    return 'Lütfen alan seçimini yapın.'
+    if (
+      draft.classLevel === '12. Sınıf'
+      && (draft.examTrack === ExamTrack.AYT || draft.examTrack === ExamTrack.TYTAndAYT)
+      && !draft.studyField
+    ) {
+      return 'Lütfen alan seçimini yapın.'
+    }
   }
 
   if (draft.start > draft.end) {

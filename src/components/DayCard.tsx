@@ -38,7 +38,7 @@ export function DayCard({
   onRemoveRow,
 }: DayCardProps) {
   return (
-    <Card variant="outlined" sx={{ borderRadius: 4 }}>
+    <Card variant="outlined" sx={{ borderRadius: 1.25 }}>
       <CardContent sx={{ p: 0 }}>
         <Box sx={{ px: 2, py: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
           <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
@@ -68,6 +68,10 @@ export function DayCard({
           <TableBody>
             {day.rows.map((row, rowIndex) => {
               const topics = getTopicsForLesson(row.lesson)
+              const prevTime = day.rows.slice(0, rowIndex).map((r) => r.time).filter(Boolean).at(-1) ?? ''
+              const availableTimes = prevTime
+                ? TIME_OPTIONS.filter((t) => t > prevTime)
+                : TIME_OPTIONS
 
               return (
                 <TableRow key={`${day.title}-${rowIndex}`}>
@@ -80,7 +84,7 @@ export function DayCard({
                       fullWidth
                     >
                       <MenuItem value=""></MenuItem>
-                      {TIME_OPTIONS.map((time) => (
+                      {availableTimes.map((time) => (
                         <MenuItem key={time} value={time}>
                           {time}
                         </MenuItem>

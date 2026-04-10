@@ -109,13 +109,13 @@ export function useProgramDraft() {
     return true
   }, [calendarRange.end, calendarRange.start])
 
-  const proceedToEditor = useCallback(() => {
+  const proceedToEditor = useCallback((skipEducationCheck = false) => {
     const normalizedDraft: ProgramDraft = {
       ...draft,
       classLevel: draft.educationLevel === EducationLevel.Undergraduate ? EducationLevel.Undergraduate : draft.classLevel,
     }
 
-    const validationError = validateSetupDraft(normalizedDraft)
+    const validationError = validateSetupDraft(normalizedDraft, skipEducationCheck)
     setSetupError(validationError)
 
     if (validationError) {

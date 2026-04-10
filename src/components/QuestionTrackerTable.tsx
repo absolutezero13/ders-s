@@ -12,7 +12,7 @@ export function QuestionTrackerTable({ rows }: QuestionTrackerTableProps) {
   }
 
   return (
-    <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 4 }}>
+    <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 1.25 }}>
       <Typography variant="h6" sx={{ px: 3, pt: 3, fontWeight: 700 }}>
         Soru Takip Çizelgesi
       </Typography>

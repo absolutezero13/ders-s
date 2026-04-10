@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import {
   Alert,
   Box,
@@ -9,8 +10,6 @@ import {
   Link,
   Stack,
   TextField,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from '@mui/material'
 import LoginRoundedIcon from '@mui/icons-material/LoginRounded'
@@ -58,12 +57,75 @@ const getIdentityCopy = (mode: AuthMode, role: UserRole) => {
 
   return {
     title: 'Öğretmen girişi',
-    subtitle: 'Öğretmen hesabınızla giriş yapın veya yeni hesap oluşturun.',
+    subtitle: 'Öğretmen hesabınızla giriş yapın.',
     identityLabel: 'E-posta',
     identityType: 'email',
     identityPlaceholder: 'ogretmen@mail.com',
     submitLabel: 'Giriş Yap',
   }
+}
+
+interface RoleOptionCardProps {
+  icon: ReactNode
+  title: string
+  description: string
+  active: boolean
+  onClick: () => void
+}
+
+function RoleOptionCard({ icon, title, description, active, onClick }: RoleOptionCardProps) {
+  return (
+    <Box
+      component="button"
+      type="button"
+      onClick={onClick}
+      sx={{
+        all: 'unset',
+        cursor: 'pointer',
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 1.25,
+        p: 2,
+        borderRadius: 1.25,
+        border: '1.5px solid',
+        borderColor: active ? 'primary.main' : 'divider',
+        bgcolor: active ? 'rgba(29, 78, 216, 0.06)' : 'transparent',
+        transition: 'all 120ms ease',
+        '&:hover': {
+          borderColor: 'primary.main',
+          bgcolor: active ? 'rgba(29, 78, 216, 0.08)' : 'action.hover',
+        },
+        '&:focus-visible': {
+          outline: '2px solid',
+          outlineColor: 'primary.main',
+          outlineOffset: 2,
+        },
+      }}
+    >
+      <Box
+        sx={{
+          display: 'grid',
+          placeItems: 'center',
+          width: 40,
+          height: 40,
+          borderRadius: 1,
+          bgcolor: active ? 'primary.main' : 'grey.100',
+          color: active ? 'common.white' : 'text.secondary',
+          flexShrink: 0,
+        }}
+      >
+        {icon}
+      </Box>
+      <Box sx={{ minWidth: 0 }}>
+        <Typography sx={{ fontWeight: 700, color: active ? 'primary.main' : 'text.primary' }}>
+          {title}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {description}
+        </Typography>
+      </Box>
+    </Box>
+  )
 }
 
 export function AuthLandingPage({
@@ -80,8 +142,7 @@ export function AuthLandingPage({
   onContinueAsGuest,
 }: AuthLandingPageProps) {
   const copy = getIdentityCopy(mode, role)
-  const isTeacher = role === UserRole.Teacher
-  const showTeacherModeToggle = isTeacher
+  const isSignUp = mode === AuthMode.SignUp
 
   return (
     <Box
@@ -96,7 +157,7 @@ export function AuthLandingPage({
           'radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 24%), radial-gradient(circle at bottom right, rgba(124, 58, 237, 0.14), transparent 22%), linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%)',
       }}
     >
-      <Card sx={{ width: '100%', maxWidth: 980, overflow: 'hidden', borderRadius: 6 }}>
+      <Card sx={{ width: '100%', maxWidth: 980, overflow: 'hidden', borderRadius: 2 }}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.05fr 0.95fr' } }}>
           <Box
             sx={{
@@ -115,12 +176,13 @@ export function AuthLandingPage({
               }}
             />
 
-            <Typography variant="h3" sx={{ mb: 2, fontSize: { xs: 34, md: 42 }, lineHeight: 1.05 }}>
-              Tek giriş ekranı, tüm akış buradan başlar.
+            <Typography variant="h3" sx={{ mb: 2, fontSize: { xs: 32, md: 40 }, lineHeight: 1.1 }}>
+              Ders programınızı dakikalar içinde hazırlayın.
             </Typography>
 
             <Typography sx={{ mb: 4, color: 'rgba(255,255,255,0.82)', maxWidth: 480 }}>
-              Öğretmen veya öğrenci olarak giriş yapın. İsterseniz misafir olarak devam edip programı yerelde oluşturmaya hemen başlayabilirsiniz.
+              Öğretmenler öğrencileri için program oluşturur ve ilerlemeyi analiz eder.
+              Öğrenciler kendilerine atanan programları açıp yazdırabilir.
             </Typography>
 
             <Stack spacing={1.5}>
@@ -142,49 +204,44 @@ export function AuthLandingPage({
           <CardContent sx={{ p: { xs: 3, md: 5 } }}>
             <Stack spacing={3}>
               <Box>
-                <Typography variant="h5" sx={{ mb: 1 }}>
-                  Giriş
+                <Typography variant="h5" sx={{ mb: 0.75 }}>
+                  {isSignUp ? 'Öğretmen hesabı oluştur' : 'Giriş yap'}
                 </Typography>
-                <Typography color="text.secondary">Rolünüzü seçin ve devam edin.</Typography>
+                <Typography color="text.secondary">
+                  {isSignUp
+                    ? 'Yalnızca öğretmenler yeni hesap oluşturabilir.'
+                    : 'Öğretmen veya öğrenci olarak devam edin.'}
+                </Typography>
               </Box>
 
-              <ToggleButtonGroup
-                exclusive
-                value={role}
-                fullWidth
-                onChange={(_, nextRole) => {
-                  if (nextRole) {
-                    onRoleChange(nextRole as UserRole)
-                    if (nextRole === UserRole.Student) {
-                      onModeChange(AuthMode.SignIn)
-                    }
-                  }
-                }}
-              >
-                <ToggleButton value={UserRole.Teacher}>Öğretmen</ToggleButton>
-                <ToggleButton value={UserRole.Student}>Öğrenci</ToggleButton>
-              </ToggleButtonGroup>
-
-              {showTeacherModeToggle ? (
+              {!isSignUp ? (
                 <Box>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                    {mode === AuthMode.SignUp ? 'Yeni hesap oluşturuyorsunuz.' : 'Mevcut hesabınızla giriş yapıyorsunuz.'}
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1, fontWeight: 600 }}>
+                    Hesap türü
                   </Typography>
-                  <Link
-                    component="button"
-                    type="button"
-                    underline="hover"
-                    onClick={() => onModeChange(mode === AuthMode.SignUp ? AuthMode.SignIn : AuthMode.SignUp)}
-                  >
-                    {mode === AuthMode.SignUp ? 'Zaten hesabım var' : 'Öğretmen hesabı oluştur'}
-                  </Link>
+                  <Stack spacing={1.25}>
+                    <RoleOptionCard
+                      icon={<SchoolRoundedIcon />}
+                      title="Öğretmen"
+                      description="Program oluştur, öğrenci yönet, analiz et."
+                      active={role === UserRole.Teacher}
+                      onClick={() => onRoleChange(UserRole.Teacher)}
+                    />
+                    <RoleOptionCard
+                      icon={<PersonOutlineRoundedIcon />}
+                      title="Öğrenci"
+                      description="Öğretmeninden aldığın kullanıcı adı ile giriş yap."
+                      active={role === UserRole.Student}
+                      onClick={() => onRoleChange(UserRole.Student)}
+                    />
+                  </Stack>
                 </Box>
               ) : null}
 
               <Divider />
 
               <Box>
-                <Typography variant="h6" sx={{ mb: 0.75 }}>
+                <Typography variant="h6" sx={{ mb: 0.5 }}>
                   {copy.title}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
@@ -193,7 +250,7 @@ export function AuthLandingPage({
               </Box>
 
               <Stack spacing={2}>
-                {mode === AuthMode.SignUp ? (
+                {isSignUp ? (
                   <TextField
                     label="Ad Soyad"
                     value={form.fullName}
@@ -245,6 +302,19 @@ export function AuthLandingPage({
               >
                 {busy ? 'İşleniyor...' : copy.submitLabel}
               </Button>
+
+              {role === UserRole.Teacher || isSignUp ? (
+                <Box sx={{ textAlign: 'center' }}>
+                  <Link
+                    component="button"
+                    type="button"
+                    underline="hover"
+                    onClick={() => onModeChange(isSignUp ? AuthMode.SignIn : AuthMode.SignUp)}
+                  >
+                    {isSignUp ? 'Zaten hesabım var, giriş yap' : 'Öğretmen hesabı oluştur'}
+                  </Link>
+                </Box>
+              ) : null}
 
               <Box sx={{ textAlign: 'center' }}>
                 <Button variant="text" size="small" onClick={onContinueAsGuest}>

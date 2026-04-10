@@ -16,7 +16,7 @@ interface ProgramMetaHeaderProps {
 
 export function ProgramMetaHeader({ schoolName, student, teacher, start, end }: ProgramMetaHeaderProps) {
   return (
-    <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 4 }}>
+    <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 1.25 }}>
       <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
         {schoolName ? <Chip icon={<SchoolRoundedIcon />} label={`Okul: ${schoolName}`} /> : null}
         {student ? <Chip icon={<PersonRoundedIcon />} label={`Öğrenci: ${student}`} /> : null}

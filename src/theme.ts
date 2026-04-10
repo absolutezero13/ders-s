@@ -15,22 +15,30 @@ export const appTheme = createTheme({
     },
   },
   shape: {
-    borderRadius: 16,
+    borderRadius: 10,
   },
   typography: {
-    fontFamily: ['Inter', 'Segoe UI', 'Arial', 'sans-serif'].join(','),
+    fontFamily: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'Arial', 'sans-serif'].join(','),
+    h3: {
+      fontWeight: 800,
+      letterSpacing: '-0.02em',
+    },
     h4: {
       fontWeight: 800,
+      letterSpacing: '-0.015em',
     },
     h5: {
-      fontWeight: 800,
+      fontWeight: 700,
+      letterSpacing: '-0.01em',
     },
     h6: {
       fontWeight: 700,
+      letterSpacing: '-0.005em',
     },
     button: {
-      fontWeight: 700,
+      fontWeight: 600,
       textTransform: 'none',
+      letterSpacing: '-0.005em',
     },
   },
   components: {

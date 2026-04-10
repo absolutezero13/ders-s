@@ -34,6 +34,7 @@ import {
 
 const EMPTY_MANAGED_STUDENT_FORM: ManagedStudentCreateForm = {
   fullName: '',
+  schoolName: '',
   educationLevel: '',
   classLevel: '',
   examTrack: '',
@@ -110,6 +111,7 @@ export function useWorkspace({
   const [managedStudentMessage, setManagedStudentMessage] = useState<SaveFeedback | null>(null)
   const [showSelectedStudentPrograms, setShowSelectedStudentPrograms] = useState(false)
   const [saveFeedback, setSaveFeedback] = useState<SaveFeedback | null>(null)
+  const [studentsLoading, setStudentsLoading] = useState(true)
 
   const selectedStudentIdRef = useRef('')
 
@@ -216,6 +218,7 @@ export function useWorkspace({
         setShowSelectedStudentPrograms(false)
         setSaveFeedback(null)
         setManagedStudentMessage(null)
+        setStudentsLoading(false)
         return
       }
 
@@ -225,6 +228,7 @@ export function useWorkspace({
           teacher: current.teacher || currentProfile.full_name || '',
         }))
 
+        setStudentsLoading(true)
         const remoteStudents = await loadManagedStudents(currentProfile.id, currentSession)
         const sessionStudents = getManagedStudentsFromSession(currentSession)
         const cachedStudents = readManagedStudentsFromLocalCache(currentProfile.id)
@@ -239,6 +243,7 @@ export function useWorkspace({
         setLinkedStudents(nextStudents)
         setLinkedTeachers([])
         setStudentPrograms([])
+        setStudentsLoading(false)
         persistManagedStudentsToLocalCache(currentProfile.id, nextStudents)
 
         const nextSelectedId = nextStudents.some((item) => item.id === selectedStudentIdRef.current)
@@ -252,6 +257,7 @@ export function useWorkspace({
       setLinkedStudents([])
       setTeacherPrograms([])
       setSelectedStudentId('')
+      setStudentsLoading(true)
       setDraft((current) => ({
         ...current,
         student: current.student || currentProfile.full_name || '',
@@ -281,11 +287,7 @@ export function useWorkspace({
 
       setLinkedTeachers(nextLinkedTeachers)
       setStudentPrograms(programs)
-
-      if (programs[0]?.draft_json) {
-        hydrateDraft(buildDraftFromProgramRecord(programs[0]))
-        setStep(AppStep.Editor)
-      }
+      setStudentsLoading(false)
     }
 
     void bootstrapWorkspace()
@@ -461,7 +463,7 @@ export function useWorkspace({
       const result = await createManagedStudentAccount({
         teacherProfileId: currentProfile.id,
         session: currentSession,
-        schoolName: draft.schoolName,
+        schoolName: managedStudentForm.schoolName,
         fullName: managedStudentForm.fullName,
         educationLevel: managedStudentForm.educationLevel,
         classLevel: managedStudentForm.classLevel,
@@ -498,7 +500,7 @@ export function useWorkspace({
         message: error instanceof Error ? error.message : 'Öğrenci hesabı oluşturulamadı.',
       })
     }
-  }, [currentProfile, currentSession, draft.schoolName, linkedStudents, managedStudentForm, syncTeacherSelection])
+  }, [currentProfile, currentSession, linkedStudents, managedStudentForm, syncTeacherSelection])
 
   const deleteSelectedStudent = useCallback(async () => {
     if (!selectedStudent || !currentSession || !currentProfile) {
@@ -590,8 +592,19 @@ export function useWorkspace({
     setSaveFeedback(null)
   }, [])
 
+  const resetManagedStudentForm = useCallback(() => {
+    setManagedStudentForm(EMPTY_MANAGED_STUDENT_FORM)
+    setManagedStudentMessage(null)
+  }, [])
+
+  const loadStudentPrograms = useCallback(async (studentId: string): Promise<ProgramRecord[]> => {
+    if (!currentSession) return []
+    return listStudyProgramsForTeacher(studentId, currentSession)
+  }, [currentSession])
+
   return {
     linkedStudents,
+    studentsLoading,
     linkedTeachers,
     selectedStudentId,
     selectedStudent,
@@ -624,6 +637,8 @@ export function useWorkspace({
     openStudentProgram,
     toggleTopicCompletion,
     resetWorkspaceState,
+    resetManagedStudentForm,
+    loadStudentPrograms,
     getStudentUsernameFromEmail,
   }
 }

@@ -47,7 +47,7 @@ export function AnalysisBoard({
 
   return (
     <Box sx={{ display: 'grid', gap: 3 }}>
-      <Card variant="outlined" sx={{ borderRadius: 4 }}>
+      <Card variant="outlined" sx={{ borderRadius: 1.25 }}>
         <CardContent>
           <Box sx={{ display: 'grid', gap: 2.5 }}>
             <Box sx={{ display: 'grid', gap: 1 }}>
@@ -63,19 +63,19 @@ export function AnalysisBoard({
 
               {student && visibleLessons.length ? (
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', xl: 'repeat(4, 1fr)' }, gap: 1.5 }}>
-                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 1 }}>
                     <Typography variant="overline" color="text.secondary">Kayıtlı Program</Typography>
                     <Typography variant="h5">{programCount}</Typography>
                   </Paper>
-                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 1 }}>
                     <Typography variant="overline" color="text.secondary">Genel İlerleme</Typography>
                     <Typography variant="h5">%{overallCoverageRate}</Typography>
                   </Paper>
-                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 1 }}>
                     <Typography variant="overline" color="text.secondary">Toplam Soru</Typography>
                     <Typography variant="h5">{totalQuestions}</Typography>
                   </Paper>
-                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 1 }}>
                     <Typography variant="overline" color="text.secondary">Takip Edilen Ders</Typography>
                     <Typography variant="h5">{visibleLessons.length}</Typography>
                   </Paper>
@@ -92,7 +92,7 @@ export function AnalysisBoard({
             const accent = getLessonColor(lesson.lesson)
 
             return (
-              <Card key={lesson.lesson} variant="outlined" sx={{ borderRadius: 4, borderTop: `4px solid ${accent}` }}>
+              <Card key={lesson.lesson} variant="outlined" sx={{ borderRadius: 1.25, borderTop: `4px solid ${accent}` }}>
                 <CardContent>
                   <Box sx={{ display: 'grid', gap: 2 }}>
                     <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', gap: 1.5 }}>
@@ -108,25 +108,25 @@ export function AnalysisBoard({
                     <LinearProgress variant="determinate" value={lesson.lessonRate} sx={{ height: 10, borderRadius: 999 }} />
 
                     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', xl: 'repeat(4, 1fr)' }, gap: 1.5 }}>
-                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 1 }}>
                         <Typography variant="overline" color="text.secondary">Çözülen Soru</Typography>
                         <Typography variant="h6">{lesson.totalQuestionCount}</Typography>
                       </Paper>
-                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 1 }}>
                         <Typography variant="overline" color="text.secondary">Toplam Konu</Typography>
                         <Typography variant="h6">{lesson.topics.length}</Typography>
                       </Paper>
-                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 1 }}>
                         <Typography variant="overline" color="text.secondary">Çalışılan Konu</Typography>
                         <Typography variant="h6">{lesson.completedTopicCount}</Typography>
                       </Paper>
-                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 3 }}>
+                      <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 1 }}>
                         <Typography variant="overline" color="text.secondary">Ortalama İlerleme</Typography>
                         <Typography variant="h6">%{lesson.lessonRate}</Typography>
                       </Paper>
                     </Box>
 
-                    <Paper variant="outlined" sx={{ overflowX: 'auto', borderRadius: 3 }}>
+                    <Paper variant="outlined" sx={{ overflowX: 'auto', borderRadius: 1 }}>
                       <Table size="small">
                         <TableHead>
                           <TableRow>
@@ -182,7 +182,7 @@ export function AnalysisBoard({
           })}
         </Box>
       ) : (
-        <Paper variant="outlined" sx={{ p: 3, borderRadius: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 1.25 }}>
           <Typography color="text.secondary">{emptyMessage}</Typography>
         </Paper>
       )}

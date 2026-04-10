@@ -53,7 +53,7 @@ export function PrintPage({
           const nonEmptyRows = day.rows.filter((row) => row.time || row.lesson || row.topic || row.method)
 
           return (
-            <Card key={day.title} variant="outlined" sx={{ borderRadius: 4, breakInside: 'avoid' }}>
+            <Card key={day.title} variant="outlined" sx={{ borderRadius: 1.25, breakInside: 'avoid' }}>
               <CardContent>
                 <Typography variant="subtitle1" sx={{ mb: 1.5, fontWeight: 700 }}>
                   {day.title}
@@ -91,7 +91,7 @@ export function PrintPage({
       </Box>
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', xl: draft.includeQuestionTracker && questionTrackerRows.length ? '0.75fr 1.25fr' : '1fr' }, gap: 2.5 }}>
-        <Paper variant="outlined" sx={{ p: 3, borderRadius: 4 }}>
+        <Paper variant="outlined" sx={{ p: 3, borderRadius: 1.25 }}>
           <Typography variant="h6" sx={{ mb: 1.5 }}>Haftalık Ders Özeti</Typography>
           <Box sx={{ display: 'grid', gap: 0.75 }}>
             {weeklySummary.length ? weeklySummary.map((item) => (

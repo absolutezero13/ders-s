@@ -34,7 +34,7 @@ export function TeacherToolsPanel({
   getStudentUsernameFromEmail,
 }: TeacherToolsPanelProps) {
   return (
-    <Card variant="outlined" sx={{ borderRadius: 4 }}>
+    <Card variant="outlined" sx={{ borderRadius: 1.25 }}>
       <CardContent>
         <Stack spacing={3}>
           <Box>

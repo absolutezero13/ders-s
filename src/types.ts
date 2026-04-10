@@ -11,6 +11,7 @@ export enum SaveFeedbackType {
 }
 
 export enum AppStep {
+  Dashboard = 'dashboard',
   Setup = 'setup',
   Editor = 'editor',
   Print = 'print',
@@ -159,6 +160,7 @@ export interface AuthFormState {
 
 export interface ManagedStudentCreateForm {
   fullName: string
+  schoolName: string
   educationLevel: EducationLevel | ''
   classLevel: string
   examTrack: ExamTrack | ''
