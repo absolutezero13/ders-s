@@ -1,4 +1,13 @@
-const WEEK_DAY_NAMES = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi']
+export const parseLegacyProgramDayTitle = (value: string) => {
+  const match = value.match(/(\d{2})\.(\d{2})\.(\d{4})/)
+
+  if (!match) {
+    return ''
+  }
+
+  const [, day, month, year] = match
+  return `${year}-${month}-${day}`
+}
 
 export const formatDateTR = (value: string) => {
   if (!value) {
@@ -25,12 +34,11 @@ export const toInputDate = (date: Date) => {
 }
 
 export const formatCardTitle = (date: Date) => {
-  const dayName = WEEK_DAY_NAMES[date.getDay()]
-  const day = String(date.getDate()).padStart(2, '0')
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const year = date.getFullYear()
-
-  return `${dayName} ${day}.${month}.${year}`
+  return date.toLocaleDateString('tr-TR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 }
 
 export const getDatesInRange = (start: string, end: string) => {

@@ -1,5 +1,6 @@
 import {
   AppBar,
+  Backdrop,
   Box,
   Button,
   Chip,
@@ -208,6 +209,7 @@ function App() {
         position="sticky"
         color="transparent"
         elevation={0}
+        className="no-print"
         sx={{
           backdropFilter: "blur(14px)",
           borderBottom: "1px solid",
@@ -294,6 +296,7 @@ function App() {
               variant="text"
               size="small"
               startIcon={<LogoutRoundedIcon />}
+              disabled={auth.authBusy}
               onClick={() => {
                 if (auth.currentProfile) {
                   void auth.signOut();
@@ -302,7 +305,11 @@ function App() {
                 }
               }}
             >
-              {auth.currentProfile ? "Çıkış" : "Girişe Dön"}
+              {auth.currentProfile
+                ? auth.authBusy
+                  ? "Cikiliyor..."
+                  : "Çıkış"
+                : "Girişe Dön"}
             </Button>
           </Box>
         </Toolbar>
@@ -314,6 +321,7 @@ function App() {
           {step !== AppStep.Dashboard ? (
             <Paper
               variant="outlined"
+              className="no-print"
               sx={{
                 p: 2.5,
                 borderRadius: 1.25,
@@ -372,9 +380,7 @@ function App() {
                     alignItems: "flex-start",
                   }}
                 >
-                  {step !== AppStep.Analysis &&
-                  step !== AppStep.Dashboard &&
-                  currentRole === UserRole.Teacher ? (
+                  {step !== AppStep.Analysis && currentRole === UserRole.Teacher ? (
                     <Button
                       variant="outlined"
                       startIcon={<AnalyticsRoundedIcon />}
@@ -401,7 +407,7 @@ function App() {
                     <Button
                       variant="contained"
                       startIcon={<PrintRoundedIcon />}
-                      onClick={() => window.print()}
+                      onClick={printFlow.openProgramPrintView}
                     >
                       Yazdır / PDF
                     </Button>
@@ -571,6 +577,22 @@ function App() {
           {workspace.saveFeedback?.message}
         </Alert>
       </Snackbar>
+
+      <Backdrop
+        open={workspace.isBusy || auth.authBusy}
+        sx={{
+          zIndex: (theme) => theme.zIndex.drawer + 10,
+          color: "common.white",
+          display: "grid",
+          gap: 1.5,
+          textAlign: "center",
+        }}
+      >
+        <CircularProgress color="inherit" />
+        <Typography variant="body1" sx={{ fontWeight: 600 }}>
+          {workspace.busyLabel || auth.authBusyLabel || "Yukleniyor..."}
+        </Typography>
+      </Backdrop>
     </Box>
   );
 }

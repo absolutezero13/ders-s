@@ -112,8 +112,11 @@ export function useWorkspace({
   const [showSelectedStudentPrograms, setShowSelectedStudentPrograms] = useState(false)
   const [saveFeedback, setSaveFeedback] = useState<SaveFeedback | null>(null)
   const [studentsLoading, setStudentsLoading] = useState(true)
+  const [busyLabel, setBusyLabel] = useState('')
+  const [isBusy, setIsBusy] = useState(false)
 
   const selectedStudentIdRef = useRef('')
+  const busyCountRef = useRef(0)
 
   useEffect(() => {
     selectedStudentIdRef.current = selectedStudentId
@@ -147,6 +150,23 @@ export function useWorkspace({
 
   const clearProgramFeedback = useCallback(() => {
     setSaveFeedback(null)
+  }, [])
+
+  const runWorkspaceTask = useCallback(async <T,>(label: string, task: () => Promise<T>) => {
+    busyCountRef.current += 1
+    setBusyLabel(label)
+    setIsBusy(true)
+
+    try {
+      return await task()
+    } finally {
+      busyCountRef.current = Math.max(0, busyCountRef.current - 1)
+
+      if (busyCountRef.current === 0) {
+        setIsBusy(false)
+        setBusyLabel('')
+      }
+    }
   }, [])
 
   const openProgramRecord = useCallback((program: ProgramRecord, keepProgramId: boolean) => {
@@ -193,14 +213,14 @@ export function useWorkspace({
       return
     }
 
-    const [programs, overrides] = await Promise.all([
+    const [programs, overrides] = await runWorkspaceTask('Ogrenci verileri yukleniyor...', async () => Promise.all([
       listStudyProgramsForTeacher(student.id, session),
       loadTeacherTopicProgressOverrides(student.id, session),
-    ])
+    ]))
 
     setTeacherPrograms(programs)
     setTopicOverrides(overrides)
-  }, [setDraft])
+  }, [runWorkspaceTask, setDraft])
 
   useEffect(() => {
     let isCancelled = false
@@ -308,12 +328,14 @@ export function useWorkspace({
     }
 
     if (!showSelectedStudentPrograms && currentSession) {
-      const programs = await listStudyProgramsForTeacher(selectedStudent.id, currentSession)
+      const programs = await runWorkspaceTask('Programlar yukleniyor...', async () => (
+        listStudyProgramsForTeacher(selectedStudent.id, currentSession)
+      ))
       setTeacherPrograms(programs)
     }
 
     setShowSelectedStudentPrograms((current) => !current)
-  }, [currentSession, selectedStudent, showSelectedStudentPrograms])
+  }, [currentSession, runWorkspaceTask, selectedStudent, showSelectedStudentPrograms])
 
   const saveProgram = useCallback(async () => {
     setSaveFeedback(null)
@@ -337,13 +359,13 @@ export function useWorkspace({
     }
 
     try {
-      const result = await saveStudyProgram({
+      const result = await runWorkspaceTask('Program kaydediliyor...', async () => saveStudyProgram({
         session: currentSession,
         currentEditingProgramId,
         selectedStudent,
         currentProfile,
         draft,
-      })
+      }))
 
       setCurrentEditingProgramId(result.program?.id ?? currentEditingProgramId)
       setSaveFeedback({
@@ -352,14 +374,16 @@ export function useWorkspace({
       })
       setStatusText(result.mode === 'updated' ? 'Program güncellendi.' : 'Program veritabanına kaydedildi.')
 
-      const programs = await listStudyProgramsForTeacher(selectedStudent.id, currentSession)
+      const programs = await runWorkspaceTask('Program listesi yenileniyor...', async () => (
+        listStudyProgramsForTeacher(selectedStudent.id, currentSession)
+      ))
       setTeacherPrograms(programs)
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Program kaydedilemedi.'
       setSaveFeedback({ type: SaveFeedbackType.Error, message })
       setStatusText(message)
     }
-  }, [currentEditingProgramId, currentProfile, currentSession, draft, selectedStudent, setStatusText])
+  }, [currentEditingProgramId, currentProfile, currentSession, draft, runWorkspaceTask, selectedStudent, setStatusText])
 
   const openAnalysis = useCallback(async (fromStep: AppStep) => {
     if (!currentProfile || currentProfile.role !== UserRole.Teacher) {
@@ -372,10 +396,10 @@ export function useWorkspace({
     }
 
     if (currentSession) {
-      const [programs, overrides] = await Promise.all([
+      const [programs, overrides] = await runWorkspaceTask('Analiz verileri yukleniyor...', async () => Promise.all([
         listStudyProgramsForTeacher(selectedStudent.id, currentSession),
         loadTeacherTopicProgressOverrides(selectedStudent.id, currentSession),
-      ])
+      ]))
 
       setTeacherPrograms(programs)
       setTopicOverrides(overrides)
@@ -383,7 +407,7 @@ export function useWorkspace({
 
     setAnalysisReturnStep(fromStep)
     setStep(AppStep.Analysis)
-  }, [currentProfile, currentSession, selectedStudent, setStatusText, setStep])
+  }, [currentProfile, currentSession, runWorkspaceTask, selectedStudent, setStatusText, setStep])
 
   const saveAnalysis = useCallback(async () => {
     if (!selectedStudent || !currentSession) {
@@ -392,13 +416,15 @@ export function useWorkspace({
     }
 
     try {
-      const overrides = await saveTeacherTopicProgress(selectedStudent.id, topicOverrides, currentSession)
+      const overrides = await runWorkspaceTask('Analiz kaydediliyor...', async () => (
+        saveTeacherTopicProgress(selectedStudent.id, topicOverrides, currentSession)
+      ))
       setTopicOverrides(overrides)
       setStatusText('Analiz kaydedildi.')
     } catch (error) {
       setStatusText(error instanceof Error ? error.message : 'Analiz kaydedilemedi.')
     }
-  }, [currentSession, selectedStudent, setStatusText, topicOverrides])
+  }, [currentSession, runWorkspaceTask, selectedStudent, setStatusText, topicOverrides])
 
   const deleteProgram = useCallback(async (programId: string) => {
     if (!currentSession) {
@@ -413,7 +439,9 @@ export function useWorkspace({
     }
 
     try {
-      await deleteStudyProgram(programId, currentSession)
+      await runWorkspaceTask('Program siliniyor...', async () => {
+        await deleteStudyProgram(programId, currentSession)
+      })
       setTeacherPrograms((current) => current.filter((item) => item.id !== programId))
       setStudentPrograms((current) => current.filter((item) => item.id !== programId))
 
@@ -425,7 +453,7 @@ export function useWorkspace({
     } catch (error) {
       setStatusText(error instanceof Error ? error.message : 'Program silinemedi.')
     }
-  }, [currentEditingProgramId, currentSession, setStatusText])
+  }, [currentEditingProgramId, currentSession, runWorkspaceTask, setStatusText])
 
   const createManagedStudent = useCallback(async () => {
     if (!currentProfile || currentProfile.role !== UserRole.Teacher || !currentSession) {
@@ -460,7 +488,7 @@ export function useWorkspace({
     }
 
     try {
-      const result = await createManagedStudentAccount({
+      const result = await runWorkspaceTask('Ogrenci hesabi olusturuluyor...', async () => createManagedStudentAccount({
         teacherProfileId: currentProfile.id,
         session: currentSession,
         schoolName: managedStudentForm.schoolName,
@@ -469,10 +497,12 @@ export function useWorkspace({
         classLevel: managedStudentForm.classLevel,
         examTrack: managedStudentForm.examTrack,
         password: managedStudentForm.password,
-      })
+      }))
 
       const refreshedStudents = !result.student && !result.managedStudents.length
-        ? await loadManagedStudents(currentProfile.id, currentSession)
+        ? await runWorkspaceTask('Ogrenci listesi yenileniyor...', async () => (
+          loadManagedStudents(currentProfile.id, currentSession)
+        ))
         : null
       const remoteStudents = result.managedStudents.length
         ? result.managedStudents
@@ -500,7 +530,7 @@ export function useWorkspace({
         message: error instanceof Error ? error.message : 'Öğrenci hesabı oluşturulamadı.',
       })
     }
-  }, [currentProfile, currentSession, linkedStudents, managedStudentForm, syncTeacherSelection])
+  }, [currentProfile, currentSession, linkedStudents, managedStudentForm, runWorkspaceTask, syncTeacherSelection])
 
   const deleteSelectedStudent = useCallback(async () => {
     if (!selectedStudent || !currentSession || !currentProfile) {
@@ -517,7 +547,9 @@ export function useWorkspace({
     }
 
     try {
-      const managedStudents = await deleteManagedStudent(selectedStudent.id, currentSession)
+      const managedStudents = await runWorkspaceTask('Ogrenci siliniyor...', async () => (
+        deleteManagedStudent(selectedStudent.id, currentSession)
+      ))
       const nextStudents = sortStudentsByName(
         managedStudents.length
           ? managedStudents
@@ -538,7 +570,7 @@ export function useWorkspace({
         message: error instanceof Error ? error.message : 'Öğrenci silinemedi.',
       })
     }
-  }, [currentProfile, currentSession, linkedStudents, selectedStudent, syncTeacherSelection])
+  }, [currentProfile, currentSession, linkedStudents, runWorkspaceTask, selectedStudent, syncTeacherSelection])
 
   const openTeacherProgram = useCallback((programId: string) => {
     const program = teacherPrograms.find((item) => item.id === programId)
@@ -621,6 +653,8 @@ export function useWorkspace({
     managedStudentMessage,
     showSelectedStudentPrograms,
     saveFeedback,
+    isBusy,
+    busyLabel,
     setManagedStudentForm,
     setAnalysisSelectedLesson,
     clearProgramFeedback,

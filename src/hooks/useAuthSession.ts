@@ -37,6 +37,7 @@ export function useAuthSession() {
   const [authRole, setAuthRole] = useState<UserRole>(UserRole.Teacher)
   const [authForm, setAuthForm] = useState<AuthFormState>(EMPTY_AUTH_FORM)
   const [authBusy, setAuthBusy] = useState(false)
+  const [authBusyLabel, setAuthBusyLabel] = useState('')
   const [authError, setAuthError] = useState('')
   const [authSuccess, setAuthSuccess] = useState('')
 
@@ -127,6 +128,7 @@ export function useAuthSession() {
     }
 
     setAuthBusy(true)
+    setAuthBusyLabel(authMode === AuthMode.SignUp ? 'Hesap olusturuluyor...' : 'Giris yapiliyor...')
 
     try {
       if (authMode === AuthMode.SignUp) {
@@ -149,14 +151,23 @@ export function useAuthSession() {
       return null
     } finally {
       setAuthBusy(false)
+      setAuthBusyLabel('')
     }
   }, [authForm.fullName, authForm.identity, authForm.password, authMode, authRole, bootstrapAuthState, resetAuthForm])
 
   const signOut = useCallback(async () => {
     resetAuthForm()
     setHasGuestAccess(false)
-    await signOutFromSupabase()
-    await bootstrapAuthState(null)
+    setAuthBusy(true)
+    setAuthBusyLabel('Cikis yapiliyor...')
+
+    try {
+      await signOutFromSupabase()
+      await bootstrapAuthState(null)
+    } finally {
+      setAuthBusy(false)
+      setAuthBusyLabel('')
+    }
   }, [bootstrapAuthState, resetAuthForm])
 
   return {
@@ -170,6 +181,7 @@ export function useAuthSession() {
     authRole,
     authForm,
     authBusy,
+    authBusyLabel,
     authError,
     authSuccess,
     setAuthMode,

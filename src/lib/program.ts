@@ -4,7 +4,7 @@ import {
   EDUCATION_LEVELS,
   EXAM_TRACK_TOPICS,
 } from '../data/legacy'
-import { formatCardTitle, getDatesInRange } from './date'
+import { formatCardTitle, getDatesInRange, parseLegacyProgramDayTitle, toInputDate } from './date'
 import {
   EducationLevel,
   ExamTrack,
@@ -68,10 +68,17 @@ const normalizeRow = (row: Partial<ProgramRow> | null | undefined): ProgramRow =
   questionCount: row?.questionCount ?? '',
 })
 
-const normalizeDay = (day: Partial<ProgramDay> | null | undefined): ProgramDay => ({
-  title: day?.title ?? '',
-  rows: Array.isArray(day?.rows) && day.rows.length ? day.rows.map(normalizeRow) : [createEmptyRow(), createEmptyRow(), createEmptyRow()],
-})
+const normalizeDay = (day: Partial<ProgramDay> | null | undefined): ProgramDay => {
+  const normalizedDate = day?.date ?? parseLegacyProgramDayTitle(day?.title ?? '')
+
+  return {
+    date: normalizedDate,
+    title: normalizedDate
+      ? formatCardTitle(new Date(`${normalizedDate}T00:00:00`))
+      : day?.title ?? '',
+    rows: Array.isArray(day?.rows) && day.rows.length ? day.rows.map(normalizeRow) : [createEmptyRow(), createEmptyRow(), createEmptyRow()],
+  }
+}
 
 export const normalizeDraft = (draft: Partial<ProgramDraft> | null | undefined): ProgramDraft => ({
   schoolName: draft?.schoolName ?? '',
@@ -228,6 +235,7 @@ export const buildDraftDays = (start: string, end: string, existingDays: Program
   const dates = getDatesInRange(start, end)
 
   return dates.map((date, index) => ({
+    date: toInputDate(date),
     title: formatCardTitle(date),
     rows: existingDays[index]?.rows?.length
       ? existingDays[index].rows.map(normalizeRow)

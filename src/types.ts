@@ -57,6 +57,7 @@ export interface ProgramRow {
 }
 
 export interface ProgramDay {
+  date: string
   title: string
   rows: ProgramRow[]
 }
