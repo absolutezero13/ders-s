@@ -35,6 +35,7 @@ export const toInputDate = (date: Date) => {
 
 export const formatCardTitle = (date: Date) => {
   return date.toLocaleDateString('tr-TR', {
+    weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',

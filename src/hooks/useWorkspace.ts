@@ -38,6 +38,7 @@ const EMPTY_MANAGED_STUDENT_FORM: ManagedStudentCreateForm = {
   educationLevel: '',
   classLevel: '',
   examTrack: '',
+  studyField: '',
   password: '',
 }
 
@@ -496,6 +497,7 @@ export function useWorkspace({
         educationLevel: managedStudentForm.educationLevel,
         classLevel: managedStudentForm.classLevel,
         examTrack: managedStudentForm.examTrack,
+        studyField: managedStudentForm.studyField,
         password: managedStudentForm.password,
       }))
 

@@ -55,13 +55,13 @@ export function DayCard({
           </Box>
         </Box>
 
-        <Table size="small">
+        <Table size="small" sx={{ tableLayout: 'fixed', width: '100%', '& .MuiTableCell-root': { px: 0.75, py: 0.5 } }}>
           <TableHead>
             <TableRow>
-              <TableCell sx={{ width: 120 }}>Saat</TableCell>
-              <TableCell sx={{ width: 160 }}>Ders</TableCell>
-              <TableCell>Konu</TableCell>
-              <TableCell sx={{ width: 180 }}>Yöntem</TableCell>
+              <TableCell sx={{ width: 110, minWidth: 110 }}>Saat</TableCell>
+              <TableCell sx={{ width: '22%' }}>Ders</TableCell>
+              <TableCell sx={{ width: '40%' }}>Konu</TableCell>
+              <TableCell sx={{ width: '25%' }}>Yöntem</TableCell>
             </TableRow>
           </TableHead>
 
@@ -99,6 +99,7 @@ export function DayCard({
                       value={row.lesson}
                       onChange={(event) => onRowChange(dayIndex, rowIndex, 'lesson', event.target.value)}
                       fullWidth
+                      sx={{ '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }}
                     >
                       <MenuItem value=""></MenuItem>
                       {lessons.map((lesson) => (
@@ -116,6 +117,7 @@ export function DayCard({
                       value={row.topic}
                       onChange={(event) => onRowChange(dayIndex, rowIndex, 'topic', event.target.value)}
                       fullWidth
+                      sx={{ '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }}
                     >
                       <MenuItem value=""></MenuItem>
                       {topics.map((topic) => (
@@ -134,6 +136,7 @@ export function DayCard({
                         value={row.method}
                         onChange={(event) => onRowChange(dayIndex, rowIndex, 'method', event.target.value)}
                         fullWidth
+                        sx={{ '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }}
                       >
                         <MenuItem value=""></MenuItem>
                         {STUDY_METHODS.map((method) => (

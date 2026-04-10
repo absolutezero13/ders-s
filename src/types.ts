@@ -165,5 +165,6 @@ export interface ManagedStudentCreateForm {
   educationLevel: EducationLevel | ''
   classLevel: string
   examTrack: ExamTrack | ''
+  studyField: string
   password: string
 }

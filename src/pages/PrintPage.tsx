@@ -39,7 +39,7 @@ export function PrintPage({
   const isStudentMode = currentRole === UserRole.Student
 
   return (
-    <Box sx={{ display: 'grid', gap: 3 }}>
+    <Box sx={{ display: 'grid', gap: 3, '@media print': { gap: '8px' } }}>
       <ProgramMetaHeader
         schoolName={draft.schoolName}
         student={draft.student}
@@ -48,18 +48,23 @@ export function PrintPage({
         end={draft.end}
       />
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' }, gap: 2.5 }}>
+      <Box sx={{
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' },
+        gap: 2.5,
+        '@media print': { gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' },
+      }}>
         {draft.days.map((day) => {
           const nonEmptyRows = day.rows.filter((row) => row.time || row.lesson || row.topic || row.method)
 
           return (
             <Card key={day.title} variant="outlined" sx={{ borderRadius: 1.25, breakInside: 'avoid' }}>
-              <CardContent>
-                <Typography variant="subtitle1" sx={{ mb: 1.5, fontWeight: 700 }}>
+              <CardContent sx={{ '@media print': { p: '6px !important' } }}>
+                <Typography variant="subtitle1" sx={{ mb: 1.5, fontWeight: 700, '@media print': { fontSize: 10, mb: 0.5 } }}>
                   {day.title}
                 </Typography>
 
-                <Table size="small">
+                <Table size="small" sx={{ '@media print': { '& td, & th': { fontSize: 8, p: '2px 4px', lineHeight: 1.3 } } }}>
                   <TableHead>
                     <TableRow>
                       <TableCell>Saat</TableCell>

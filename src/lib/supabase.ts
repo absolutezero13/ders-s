@@ -358,8 +358,11 @@ export const createManagedStudentAccount = async (params: {
   educationLevel: string
   classLevel: string
   examTrack: string
+  studyField: string
   password: string
 }) => {
+  const isUndergraduate = params.educationLevel === 'Lisans'
+  const is12thGrade = params.classLevel === '12. Sınıf'
   const response = await fetch(`${SUPABASE_URL}/functions/v1/${CREATE_STUDENT_FUNCTION}`, {
     method: 'POST',
     headers: {
@@ -373,8 +376,9 @@ export const createManagedStudentAccount = async (params: {
       school_name: params.schoolName || null,
       full_name: params.fullName,
       education_level: params.educationLevel,
-      class_level: params.educationLevel === 'Lisans' ? null : params.classLevel,
-      exam_track: params.educationLevel === 'Lisans' ? params.examTrack : null,
+      class_level: isUndergraduate ? null : params.classLevel,
+      exam_track: (isUndergraduate || is12thGrade) ? params.examTrack || null : null,
+      study_field: is12thGrade ? params.studyField || null : null,
       password: params.password,
     }),
   })

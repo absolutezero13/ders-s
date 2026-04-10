@@ -37,7 +37,7 @@ import {
 } from "@mui/material";
 
 import { ProgramsList } from "../components/ProgramsList";
-import { EDUCATION_LEVEL_OPTIONS, EDUCATION_LEVELS } from "../data/legacy";
+import { EDUCATION_LEVEL_OPTIONS, EDUCATION_LEVELS, STUDY_FIELD_OPTIONS } from "../data/legacy";
 import {
   EducationLevel,
   ExamTrack,
@@ -443,6 +443,7 @@ export function DashboardPage({
                     .value as ManagedStudentCreateForm["educationLevel"],
                   classLevel: "",
                   examTrack: "",
+                  studyField: "",
                 }))
               }
               fullWidth
@@ -483,6 +484,8 @@ export function DashboardPage({
                   setManagedStudentForm((current) => ({
                     ...current,
                     classLevel: e.target.value,
+                    examTrack: current.classLevel !== e.target.value ? "" : current.examTrack,
+                    studyField: current.classLevel !== e.target.value ? "" : current.studyField,
                   }))
                 }
                 fullWidth
@@ -496,6 +499,50 @@ export function DashboardPage({
                   </MenuItem>
                 ))}
               </TextField>
+            ) : null}
+
+            {managedStudentForm.classLevel === "12. Sınıf" ? (
+              <>
+                <TextField
+                  select
+                  label="12. Sınıf Alanı"
+                  value={managedStudentForm.examTrack}
+                  onChange={(e) =>
+                    setManagedStudentForm((current) => ({
+                      ...current,
+                      examTrack: e.target.value as ManagedStudentCreateForm["examTrack"],
+                      studyField:
+                        e.target.value === ExamTrack.AYT || e.target.value === ExamTrack.TYTAndAYT
+                          ? current.studyField
+                          : "",
+                    }))
+                  }
+                  fullWidth
+                >
+                  <MenuItem value="">Alan seçiniz</MenuItem>
+                  <MenuItem value={ExamTrack.TYT}>{ExamTrack.TYT}</MenuItem>
+                  <MenuItem value={ExamTrack.AYT}>{ExamTrack.AYT}</MenuItem>
+                  <MenuItem value={ExamTrack.TYTAndAYT}>{ExamTrack.TYTAndAYT}</MenuItem>
+                </TextField>
+
+                {managedStudentForm.examTrack === ExamTrack.AYT ||
+                managedStudentForm.examTrack === ExamTrack.TYTAndAYT ? (
+                  <TextField
+                    select
+                    label="Alan"
+                    value={managedStudentForm.studyField}
+                    onChange={(e) =>
+                      setManagedStudentForm((current) => ({ ...current, studyField: e.target.value }))
+                    }
+                    fullWidth
+                  >
+                    <MenuItem value="">Alan seçiniz</MenuItem>
+                    {STUDY_FIELD_OPTIONS.map((option) => (
+                      <MenuItem key={option} value={option}>{option}</MenuItem>
+                    ))}
+                  </TextField>
+                ) : null}
+              </>
             ) : null}
 
             <TextField

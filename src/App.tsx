@@ -15,7 +15,6 @@ import {
 } from "@mui/material";
 import AnalyticsRoundedIcon from "@mui/icons-material/AnalyticsRounded";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import PrintRoundedIcon from "@mui/icons-material/PrintRounded";
 import SaveRoundedIcon from "@mui/icons-material/SaveRounded";
@@ -380,7 +379,8 @@ function App() {
                     alignItems: "flex-start",
                   }}
                 >
-                  {step !== AppStep.Analysis && currentRole === UserRole.Teacher ? (
+                  {step !== AppStep.Analysis &&
+                  currentRole === UserRole.Teacher ? (
                     <Button
                       variant="outlined"
                       startIcon={<AnalyticsRoundedIcon />}
@@ -410,15 +410,6 @@ function App() {
                       onClick={printFlow.openProgramPrintView}
                     >
                       Yazdır / PDF
-                    </Button>
-                  ) : null}
-                  {step === AppStep.Setup ? (
-                    <Button
-                      variant="text"
-                      startIcon={<AutoAwesomeRoundedIcon />}
-                      onClick={handleResetAll}
-                    >
-                      Yeni Taslak
                     </Button>
                   ) : null}
                 </Box>

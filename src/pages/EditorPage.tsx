@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useMemo, useState } from "react";
+import { keyframes } from "@mui/system";
 
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import ArrowForwardIosRoundedIcon from "@mui/icons-material/ArrowForwardIosRounded";
@@ -11,7 +12,6 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { keyframes } from "@mui/system";
 
 import { DayCard } from "../components/DayCard";
 import { formatCardTitle } from "../lib/date";
@@ -76,27 +76,6 @@ function formatDayLabel(date: string, fallbackTitle: string): string {
   return formatCardTitle(new Date(`${date}T00:00:00`));
 }
 
-const slideFromRight = keyframes`
-  from {
-    opacity: 0;
-    transform: translateX(36px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-`;
-
-const slideFromLeft = keyframes`
-  from {
-    opacity: 0;
-    transform: translateX(-36px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-`;
 
 export function EditorPage({
   draft,
@@ -124,7 +103,7 @@ export function EditorPage({
     setActiveWeek((w) => Math.max(0, w - 1));
   };
 
-  const weeks = chunkDaysByWeek(draft.days);
+  const weeks = useMemo(() => chunkDaysByWeek(draft.days), [draft.days]);
   const safeWeek = Math.min(activeWeek, Math.max(0, weeks.length - 1));
   const currentWeekDays = weeks[safeWeek] ?? [];
 
@@ -201,15 +180,8 @@ export function EditorPage({
             </IconButton>
           </Box>
 
-          <Box sx={{ display: "grid", gap: 2.5, overflow: "hidden" }}>
-            <Box
-              key={`${safeWeek}-${animKey}`}
-              sx={{
-                display: "grid",
-                gap: 2.5,
-                animation: `${slideDir === "right" ? slideFromRight : slideFromLeft} 260ms ease`,
-              }}
-            >
+          <Box sx={{ display: "grid", gap: 2.5 }}>
+            <Box sx={{ display: "grid", gap: 2.5 }}>
               {/* 2-per-row day grid */}
               <Box
                 sx={{
