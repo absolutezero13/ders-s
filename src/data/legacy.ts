@@ -1,109 +1,1144 @@
-import legacyHtml from '../../legacy.html?raw'
-
-import type { TopicMap } from '../types'
+import { EducationLevel, ExamTrack, StudyField, type TopicMap } from '../types'
 
 type TopicLibrary = Record<string, TopicMap>
 type EducationLevelsMap = Record<string, string[]>
 
-const LEGACY_SOURCE = legacyHtml
-
-const CLOSE_CHAR_BY_OPEN_CHAR: Record<string, string> = {
-  '{': '}',
-  '[': ']',
+export const CLASS_TOPICS: TopicLibrary = {
+  "5. Sınıf": {
+    "Türkçe": [
+      "Oyun Dünyası",
+      "Atatürk'ü Tanımak",
+      "Duygularımı Tanıyorum",
+      "Geleneklerimiz",
+      "İletişim ve Sosyal İlişkiler",
+      "Sağlıklı Yaşıyorum"
+    ],
+    "Matematik": [
+      "Geometrik Şekiller",
+      "Sayılar ve Nicelikler(1)-Doğal Sayılar ve İşlemler",
+      "Geometrik Nicelikler-Dikdörtgenin Çevre Uzunluğu ve Alanı",
+      "Sayılar ve Nicelikler(2)",
+      "İstatistiksel Araştırma Süreci",
+      "İşlemlerle Cebirsel Düşünme",
+      "Veriden Olasılığa"
+    ],
+    "Fen Bilgisi": [
+      "Gökyüzündeki Komşularımız ve Biz",
+      "Kuvveti Tanıyalım",
+      "Canlıların Yapısına Yolculuk",
+      "Işığın Dünyası",
+      "Maddenin Doğası",
+      "Yaşamımızdaki Elektrik",
+      "Sürdürülebilir Yaşam ve Geri Dönüşüm"
+    ],
+    "İngilizce": [
+      "Revision",
+      "School Life",
+      "Classroom Life",
+      "Personal Life",
+      "Family Life",
+      "Life in the Neighbourhood and City",
+      "Life in the World"
+    ],
+    "Sosyal Bilgiler": [
+      "Birlikte Yaşamak",
+      "Evimiz Dünya",
+      "Ortak Mirasımız",
+      "Yaşayan Demokrasimiz",
+      "Hayatımızdaki Ekonomi",
+      "Teknoloji ve Sosyal Bilimler"
+    ],
+    "Din Kültürü ve Ahlak Bilgisi": [
+      "Allah İnancı",
+      "Namaz",
+      "Kur'an-ı Kerim",
+      "Peygamber Kıssaları"
+    ]
+  },
+  "6. Sınıf": {
+    "Türkçe": [
+      "Dilimizin Zenginliği",
+      "Bağımsızlık Yolu",
+      "Farklı Dünyalar",
+      "İletişim ve Sosyal İlişkiler",
+      "Bilim ve Teknoloji",
+      "Lider Ruhlar"
+    ],
+    "Matematik": [
+      "Sayılar ve Nicelikler(1)",
+      "İstatistiksel Araştırma Süreci",
+      "Sayılar ve Nicelikler(2)",
+      "Veriden Olasılık",
+      "Geometrik Şekiller",
+      "İşlemlerle Cebirsel Düşünme ve Değişimler"
+    ],
+    "Fen Bilgisi": [
+      "Güneş Sistemi ve Tutulmalar",
+      "Kuvvetin Etkisinde Hareket",
+      "Canlılarda Sistemler",
+      "Işığın Yansıması ve Renkler",
+      "Maddenin Ayırt Edici Özellikleri",
+      "Elektriğin İletimi ve Direnç",
+      "Sürdürülebilir Yaşam ve Etkileşim"
+    ],
+    "İngilizce": [
+      "Life",
+      "Yummy Breakfast",
+      "Downtown",
+      "Weather and Emotions",
+      "At the Fair",
+      "Occupations",
+      "Holidays",
+      "Bookworms",
+      "Saving the Planet",
+      "Democracy"
+    ],
+    "Sosyal Bilgiler": [
+      "Birlikte Yaşamak",
+      "Evimiz Dünya",
+      "Ortak Mirasımız",
+      "Yaşayan Demokrasimiz",
+      "Hayatımızdaki Ekonomi",
+      "Teknoloji ve Sosyal Bilimler"
+    ],
+    "Din Kültürü ve Ahlak Bilgisi": [
+      "Peygamber ve İlahi Kitap İnancı",
+      "Ramazan ve Oruç",
+      "Ahlaki Davranışlar",
+      "Peygamberliğinden Önce Hazreti Muhammed"
+    ]
+  },
+  "7. Sınıf": {
+    "Türkçe": [],
+    "Matematik": [],
+    "Fen Bilgisi": [],
+    "İngilizce": [],
+    "Sosyal Bilgiler": [],
+    "Din Kültürü ve Ahlak Bilgisi": []
+  },
+  "8. Sınıf": {
+    "Türkçe": [
+      "Sözcükte Anlam",
+      "Cümlede Anlam",
+      "Paragrafta Anlam",
+      "Fiilimsiler",
+      "Cümlenin Ögeleri",
+      "Söz Sanatları",
+      "Fiilde Çatı",
+      "Cümle Türleri",
+      "Anlatım Bozuklukları",
+      "Noktalama İşaretleri",
+      "Yazım Kuralları",
+      "Metin Türleri",
+      "Sözel Mantık",
+      "Görsel, Grafik ve Tablo Yorumlama"
+    ],
+    "Matematik": [
+      "Çarpanlar ve Katlar",
+      "Üslü İfadeler",
+      "Kareköklü İfadeler",
+      "Veri Analizi",
+      "Basit Olayların Olma Olasılığı",
+      "Cebirsel İfadeler ve Özdeşlikler",
+      "Doğrusal Denklemler",
+      "Eşitsizlikler",
+      "Üçgenler",
+      "Eşlik ve Benzerlik",
+      "Dönüşüm Geometrisi",
+      "Geometrik Cisimler"
+    ],
+    "Fen Bilgisi": [
+      "Mevsimler ve İklim",
+      "DNA ve Genetik Kod",
+      "Basınç",
+      "Madde ve Endüstri",
+      "Basit Makineler",
+      "Enerji Dönüşümleri ve Çevre Bilimi",
+      "Elektrik Yükleri ve Elektrik Enerjisi"
+    ],
+    "İngilizce": [
+      "Friendship",
+      "Teen Life",
+      "In the Kitchen",
+      "On the Phone",
+      "The Internet",
+      "Adventures",
+      "Tourism",
+      "Chores",
+      "Science",
+      "Natural Forces"
+    ],
+    "T.C. İnkılap Tarihi ve Atatürkçülük": [
+      "Bir Kahraman Doğuyor",
+      "Milli Uyanış: Bağımsızlık Yolunda Atılan Adımlar",
+      "Ya İstiklal Ya Ölüm",
+      "Atatürkçülük ve Çağdaşlaşan Türkiye",
+      "Demokratikleşme Çabaları",
+      "Atatürk Dönemi ve Dış Politikası",
+      "Atatürk'ün Ölümü ve Sonrası"
+    ],
+    "Din Kültürü ve Ahlak Bilgisi": [
+      "Kader İnancı",
+      "Zekât ve Sadaka",
+      "Din ve Hayat",
+      "Hz. Muhammed'in Örnekliği",
+      "Kur'an-ı Kerim ve Özellikleri"
+    ]
+  },
+  "9. Sınıf": {
+    "Biyoloji": [
+      "Yaşam Bilimi: Biyoloji",
+      "Sınıflandırma ve Biyoçeşitlilik",
+      "Temel Bileşenler (İnorganik Moleküller)",
+      "Temel Bileşenler (Organik Moleküller)",
+      "Hücrenin Organizasyonu"
+    ],
+    "Coğrafya": [
+      "Coğrafya Bilimi",
+      "Harita Okuryazarlığı",
+      "İklim Sistemi",
+      "Nüfus",
+      "Ekonomik Faaliyetler",
+      "Afetler",
+      "Bölgeler"
+    ],
+    "Din Kültürü ve Ahlak Bilgisi": [
+      "Allah-İnsan İlişkisi",
+      "İslamda İnanç Esasları",
+      "İslamda İbadetler",
+      "İslamda Ahlak İlkeleri",
+      "Kur'an'a Göre Hazreti Muhammed"
+    ],
+    "Fizik": [
+      "Fizik Bilimi ve Kariyer Keşfi",
+      "Kuvvet ve Hareket",
+      "Basınç",
+      "Kaldırma Kuvveti",
+      "Akışkan Basıncı",
+      "Isı ve Sıcaklık"
+    ],
+    "Kimya": [
+      "Kimya Hayattır",
+      "Atomdan Periyodik Tabloya",
+      "Etkileşimler",
+      "Etkileşimden Maddeye",
+      "Nanoparçacıklar ve Ekolojik Sürdürülebilirlik"
+    ],
+    "Matematik": [
+      "Gerçek Sayıların Üs ve Köklü Gösterimleri ile Yapılan İşlemler",
+      "Gerçek Sayı Aralıkları ile Yapılan İşlemler",
+      "Sayı Kümeleri ve İşlem Özellikleri",
+      "Gerçek Sayılarda Tanımlı Doğrusal Fonksiyonlar ve Mutlak Değer Fonksiyonlarının Nitel Özellikleri",
+      "Doğrusal Fonksiyonlarla İfade Edilen Denklem ve Eşitsizlikler",
+      "Üçgende Açı ve Kenarlarla İlgili Özellikler",
+      "Geometrik Şekillerin Yansıma, Öteleme ve Dönme Dönüşümleri Sonrası Görünüşü ve Özellikleri",
+      "Algoritma Temelli Problemler",
+      "Mantık Bağlaçları ve Niceleyiciler",
+      "Tek Nicel Değişken İçeren İstatistiksel Problemi Oluşturma, Verileri Toplama, Analiz ve Değerlendirme",
+      "Olayların Deneysel ve Teorik Olasılıklarını İlişkilendirme"
+    ],
+    "Türk Dili ve Edebiyatı": [
+      "Sözün İnceliği",
+      "Anlam Arayışı",
+      "Anlamın Yapı Taşları",
+      "Dilin Zenginliği"
+    ],
+    "İngilizce": [
+      "School Life",
+      "Classroom Life",
+      "Personal Life",
+      "Family Life",
+      "Life in the House and Night for Food",
+      "Life in the City and Country",
+      "Life in the World and Nature",
+      "Life in the Universe and Future"
+    ]
+  },
+  "10. Sınıf": {
+    "Biyoloji": [
+      "Güneşten Besinlere",
+      "Besinlerden Enerjiye",
+      "Ekosistemler",
+      "Ekolojik Sürdürülebilirlik"
+    ],
+    "Coğrafya": [
+      "Coğrafya Bilimi",
+      "Mekansal Bilgi Teknolojileri",
+      "Tektonik Süreçler ve Yeryüzü Şekilleri",
+      "Yerleşmeler",
+      "Ekonomik Faaliyetler",
+      "Afetler",
+      "Türk Kültürü"
+    ],
+    "Din Kültürü ve Ahlak Bilgisi": [
+      "İslamda Varlık ve Bilgi",
+      "Allah'ı Tanımak",
+      "İslam'ın Evrensel Mesajları",
+      "Din, Çevre ve Teknoloji",
+      "İslam Düşünce Sisteminde İtikadi, Siyasi ve Fıkhi Yorumlar"
+    ],
+    "Felsefe": [
+      "Felsefenin Doğası",
+      "Felsefe, Mantık ve Argümantasyon",
+      "Varlık Felsefesi",
+      "Bilgi Felsefesi",
+      "Ahlak Felsefesi",
+      "Estetik ve Sanat Felsefesi",
+      "Siyaset Felsefesi",
+      "Din Felsefesi",
+      "Bilim Felsefesi"
+    ],
+    "Fizik": [
+      "Hareket",
+      "İç Enerji ve Güç",
+      "Elektrik",
+      "Dalgalar"
+    ],
+    "Kimya": [
+      "Kimyasal Tepkimeler",
+      "Gazlar",
+      "Çözeltiler",
+      "Yeşil Kimya"
+    ],
+    "Matematik": [
+      "Üçgenler ve Trigonometri",
+      "İki Kategorik Değişken İçeren Dağılımlar",
+      "Bir Doğal Sayı ile Asal Çarpanları ve Bölenleri Arasındaki İlişkiler",
+      "Doğal Sayılarla Ortak Bölenlerinin En Büyüğü ve Ortak Katlarının En Küçüğü",
+      "Bir Doğal Sayının Belirli Doğal Sayılara Bölümünden Kalanlar",
+      "Fonksiyon",
+      "Doğrusal, Karesel, Karekök ve Rasyonel Fonksiyonların Ters Fonksiyonları",
+      "Doğrusal, Karesel, Karekök ve Rasyonel Fonksiyonlar İçeren Denklem ve Eşitsizlikler",
+      "Sayma Stratejileri ve Algoritmik",
+      "Nokta ve Doğrunun Analitiği",
+      "Koşullu Olasılık"
+    ],
+    "Tarih": [
+      "Türkistan'dan Türkiye'ye (1040-1299)",
+      "Beylikten Devlete Osmanlı (1299-1453)",
+      "Cihan Devleti Osmanlı (1453-1683)"
+    ],
+    "Türk Dili ve Edebiyatı": [
+      "Sözün Ezgisi",
+      "Kelimelerin Ritmi",
+      "Dünden Bugüne",
+      "Nesillerin Mirası"
+    ]
+  },
+  "11. Sınıf": {
+    "Biyoloji": [],
+    "Coğrafya": [],
+    "Din Kültürü ve Ahlak Bilgisi": [],
+    "Felsefe": [],
+    "Fizik": [],
+    "Kimya": [],
+    "Matematik": [],
+    "Tarih": [],
+    "Türk Dili ve Edebiyatı": []
+  },
+  "12. Sınıf": {}
 }
 
-const stripTrailingCommas = (value: string) => value.replace(/,\s*([}\]])/g, '$1')
-
-const extractLiteral = (name: string) => {
-  const marker = `const ${name} =`
-  const markerIndex = LEGACY_SOURCE.indexOf(marker)
-
-  if (markerIndex < 0) {
-    throw new Error(`Legacy sabiti bulunamadi: ${name}`)
-  }
-
-  let cursor = markerIndex + marker.length
-
-  while (/\s/.test(LEGACY_SOURCE[cursor] ?? '')) {
-    cursor += 1
-  }
-
-  const openChar = LEGACY_SOURCE[cursor]
-  const closeChar = CLOSE_CHAR_BY_OPEN_CHAR[openChar]
-
-  if (!closeChar) {
-    throw new Error(`Legacy sabiti beklenen blok ile baslamiyor: ${name}`)
-  }
-
-  let depth = 0
-  let stringDelimiter = ''
-  let isEscaped = false
-
-  for (let index = cursor; index < LEGACY_SOURCE.length; index += 1) {
-    const char = LEGACY_SOURCE[index]
-
-    if (stringDelimiter) {
-      if (isEscaped) {
-        isEscaped = false
-        continue
-      }
-
-      if (char === '\\') {
-        isEscaped = true
-        continue
-      }
-
-      if (char === stringDelimiter) {
-        stringDelimiter = ''
-      }
-
-      continue
-    }
-
-    if (char === '"' || char === '\'' || char === '`') {
-      stringDelimiter = char
-      continue
-    }
-
-    if (char === openChar) {
-      depth += 1
-      continue
-    }
-
-    if (char === closeChar) {
-      depth -= 1
-
-      if (depth === 0) {
-        return LEGACY_SOURCE.slice(cursor, index + 1)
-      }
-    }
-  }
-
-  throw new Error(`Legacy sabiti tam okunamadi: ${name}`)
+export const EDUCATION_LEVELS: EducationLevelsMap = {
+  "Ortaokul": [
+    "5. Sınıf",
+    "6. Sınıf",
+    "7. Sınıf",
+    "8. Sınıf"
+  ],
+  "Lise": [
+    "9. Sınıf",
+    "10. Sınıf",
+    "11. Sınıf",
+    "12. Sınıf"
+  ],
+  "Lisans": []
 }
 
-const parseJsonLikeLiteral = <T,>(name: string) => {
-  const literal = extractLiteral(name)
-  return JSON.parse(stripTrailingCommas(literal)) as T
+export const TYT_TOPICS: TopicMap = {
+  "TYT Türkçe": [
+    "Sözcükte Anlam",
+    "Söz Yorumu",
+    "Deyim ve Atasözü",
+    "Cümlede Anlam",
+    "Paragraf",
+    "Ses Bilgisi",
+    "Yazım Kuralları",
+    "Noktalama İşaretleri",
+    "Sözcükte Yapı/Ekler",
+    "Sözcük Türleri",
+    "İsimler",
+    "Zamirler",
+    "Sıfatlar",
+    "Zarflar",
+    "Edat - Bağlaç - Ünlem",
+    "Fiiller",
+    "Fiilde Anlam (Kip-Kişi-Yapı)",
+    "Ek Fiil",
+    "Fiilimsi",
+    "Fiilde Çatı",
+    "Sözcük Grupları",
+    "Cümlenin Öğeleri",
+    "Cümle Türleri",
+    "Anlatım Bozukluğu"
+  ],
+  "TYT Geometri": [
+    "Doğruda Açılar",
+    "Üçgende Açı",
+    "Üçgende Açı Kenar Bağıntısı",
+    "Üçgenlerde Eşlik ve Benzerlik",
+    "Üçgende İç ve Dış Açıortay",
+    "Üçgende Kenarortay",
+    "özel Üçgenler",
+    "Dik Üçgen ve Trigonometri",
+    "İkizkenar Üçgen",
+    "Eşkenar Üçgen",
+    "Üçgenin Alanı",
+    "Dörtgenler ve Çokgenler",
+    "Çokgenler - Çokgen ve Temel Elemanları",
+    "Düzgün Çokgenler",
+    "Dörtgenler ve Özellikleri",
+    "Dörtgenler",
+    "Yamuk",
+    "Paralelkenar",
+    "Eşkenar Dörtgen",
+    "Dikdörtgen",
+    "Kare",
+    "Deltoid",
+    "Uzay Geometri",
+    "Katı Cisimler",
+    "Dik Prizmalar",
+    "Dik Piramitler"
+  ],
+  "TYT Matematik": [
+    "Mantık",
+    "Önerme - Bileşik Önerme",
+    "Koşullu Önerme ve İki Yönlü Koşullu Önerme",
+    "Her ve Bazı Niceleyicileri - Tanım, Aksiyom, Teorem ve İspat Kavramları",
+    "Kümeler",
+    "Kümelerde Temel Kavramlar - Alt Küme - İki Kümenin Eşitliği",
+    "Kümelerde İşlemler - Kümelerde Birleşim, Kesişim, Fark ve Tümleme",
+    "Küme İşlemleri ile Problem Çözümü - İki Kümenin Kartezyen Çarpımı",
+    "Temel Kavramlar",
+    "Sayı Kümeleri",
+    "Bölünebilme Kuralları",
+    "EBOB EKOK",
+    "Rasyonel Sayılar",
+    "Birinci Dereceden Denklemler ve Eşitsizlikler",
+    "Basit Eşitsizlikler",
+    "Birinci Dereceden Bir Bilinmeyenli Denklemler ve Eşitsizlikler",
+    "Mutlak Değer İçeren Birinci Dereceden Bir Bilinmeyenli Denklemler ve Eşitsizlikler",
+    "Birinci Dereceden İki Bilinmeyenli Denklemler",
+    "Sayısal ve Sözel Mantık",
+    "Üslü İfadeler ve Denklemler",
+    "Köklü İfadeler ve Denklemler",
+    "Oran ve Orantı",
+    "Denklemler ve Eşitsizlikler ile İlgili Problemler",
+    "Çarpanlara Ayırma",
+    "Veri",
+    "Sayma ve Olasılık",
+    "Sıralama ve Seçme",
+    "Permütasyon",
+    "Kombinasyon",
+    "Pascal Üçgeni",
+    "Binom Açılımı",
+    "Basit Olayların Olasılıkları",
+    "Fonksiyonlar",
+    "Fonksiyon Kavramı ve Gösterimi - Fonksiyonlar",
+    "Fonksiyon Grafikleri - Doğrusal Fonksiyonlar",
+    "İki Fonksiyonun Bileşkesi ve Bir Fonksiyonun Tersi",
+    "Birebir ve Örten - Bileşke Fonksiyon-Bir Fonksiyonun Tersi",
+    "Polinomlar",
+    "Polinom Kavramı - Polinomlarda İşlemler",
+    "Polinomların Çarpanlara Ayrılması",
+    "Polinomlarda Sadeleştirme",
+    "İkinci Dereceden Bir Bilinmeyenli Denklemler",
+    "Karmaşık Sayılar",
+    "İkinci Dereceden Bir Bilinmeyenli Denklemlerin Kökleri ve Katsayıları",
+    "Parabol"
+  ],
+  "TYT Fizik": [
+    "Fizik Bilimine Giriş",
+    "Madde ve Özellikleri",
+    "Madde ve Özkütle",
+    "Kütle - Hacim-Dayanıklılık",
+    "Adezyon ve Kohezyon",
+    "Hareket ve Kuvvet",
+    "Hareket ve Hareket çeşitleri",
+    "Konum, Alınan Yol, Yer Değiştirme, Sürat ve Hız",
+    "Düzgün Doğrusal Hareket - Farklı Referans Noktalarına Göre Hareket",
+    "Kuvvet",
+    "Newton’ın Hareket Yasaları - Eylemsizlik Kanunu",
+    "Dinamiğin Temel Prensibi Etki - Tepki Kanunu - Sürtünme Kuvveti",
+    "Enerji",
+    "İş, Güç, Enerji",
+    "Isı ve Sıcaklık",
+    "Elektrik ve Manyetizma",
+    "Elektrik Akımı - Potansiyel Farkı - Direnç",
+    "Elektrik Devreleri - Elektrik Enerjisi - Elektriksel Güç",
+    "Mıknatıs ve Manyetik Alan - Akım ve Manyetik Alan",
+    "Basınç",
+    "Kaldırma Kuvveti",
+    "Dalgalar - Titreşim",
+    "Dalga Hareketi - Dalga Boyu - Periyot",
+    "Frekans - Hız - Genlik",
+    "Yay - Su - Ses - Deprem Dalgası",
+    "Optik-Aydınlanma",
+    "gölge-Yansıma",
+    "Düzlem Ayna - Küresel Aynalar",
+    "Kırılma - Mercekler",
+    "prizmalar - Renk"
+  ],
+  "TYT Tarih": [
+    "Tarih Bilimine Giriş",
+    "Uygarlığın Doğuşu ve İlk Uygarlıklar",
+    "İlk Türk Tarihi",
+    "İslam Tarihi",
+    "Türk-İslam Devletleri",
+    "Türkiye Tarihi",
+    "Beylikten Devlete Osmanlı",
+    "Dünya Gücü Osmanlı",
+    "Yeniçağ Avrupa Tarihi",
+    "Arayış Yılları",
+    "18. Yüzyılda Değişim ve Diplomasi",
+    "Yakınçağ Avrupa",
+    "En Uzun Yüzyıl",
+    "20. Yüzyıl Başlarında Osmanlı Devleti",
+    "1. Dünya Savaşı",
+    "Milli Mücadeleye Hazırlık",
+    "Kurtuluş Savaşı'nda Cepheler",
+    "Türk İnkılabı",
+    "Atatürkçülük ve Atatürk İlkeleri",
+    "Türk Dış Politikası"
+  ],
+  "TYT Biyoloji": [
+    "Yaşam ve Biyoloji",
+    "Canlıların Ortak Özellikleri",
+    "İnorganik Bileşikler",
+    "Organik Bileşikler",
+    "Hücre",
+    "Hücrenin Yapısı",
+    "Hücrenin Kısımları",
+    "Bilimsel Yöntem",
+    "Canlıların Çeşitliliği",
+    "Canlıların Sınıflandırılması",
+    "Hücre Bölünmeleri",
+    "Mitoz ve Eşeysiz Üreme",
+    "Mayoz ve Eşeyli Üreme",
+    "Kalıtım",
+    "Biyolojik Çeşitlilik",
+    "Ekosistem Ekolojisi ve Güncel Çevre Sorunları"
+  ],
+  "TYT Kimya": [
+    "Kimya Bilimi",
+    "Atom ve Periyodik Sistem",
+    "Atomun Yapısı",
+    "Periyodik Sistem",
+    "Kimyasal Türler Arası Etkileşimler",
+    "Güçlü Etkileşimler İyonik Bağların Oluşumu",
+    "Kovalent Bağların Oluşumu Zayıf Etkileşimler",
+    "Maddenin Halleri",
+    "Doğa ve Kimya",
+    "Kimyanın Temel Kanunları",
+    "Mol Kavramı",
+    "Kimyasal Tepkimeler",
+    "Kimyasal Denklemler-Hesaplamalar",
+    "Karışımlar",
+    "Asitler, Bazlar ve Tuzlar",
+    "Kimya Her Yerde"
+  ],
+  "TYT Coğrafya": [
+    "Doğa ve İnsan",
+    "Dünya’nın Şekli ve Hareketleri",
+    "Coğrafi Konum",
+    "Harita Bilgisi",
+    "Atmosfer ve Sıcaklık",
+    "DÜNYA DA İKLİM TİPLERİ",
+    "Basınç ve Rüzgarlar",
+    "Nem, Yağış ve Buharlaşma",
+    "Türkiye’de İklim",
+    "İç Kuvvetler",
+    "Dış Kuvvetler",
+    "Su - Toprak ve Bitkiler",
+    "Nüfus",
+    "Göç",
+    "Yerleşme",
+    "Türkiye’nin Yer Şekilleri",
+    "Ekonomik Faaliyetler",
+    "Bölgeler",
+    "Uluslararası Ulaşım Haritası",
+    "Çevre ve Toplum",
+    "Doğal Afetler"
+  ],
+  "TYT Felsefe": [
+    "Felsefenin Anlamı",
+    "Felsefe ile Düşünme",
+    "Varlık Felsefesinin Konusu ve Problemleri",
+    "Bilgi Felsefesinin Konusu ve Problemleri",
+    "Bilim Felsefesinin Konusu ve Problemleri",
+    "Ahlak Felsefesinin Konusu ve Problemleri",
+    "Din Felsefesinin Konusu ve Problemleri",
+    "Siyaset Felsefesinin Konusu ve Problemleri",
+    "Sanat Felsefesinin Konusu ve Problemleri",
+    "Felsefi Akıl Yürütme ve Yazma"
+  ],
+  "TYT Din Kültürü": [
+    "Bilgi ve İnanç",
+    "Din ve İslam",
+    "İslam ve İbadet",
+    "Gençlik ve Değerler",
+    "Gönül Coğrafyamız",
+    "Allah inancı ve İnsan - Allah’ın Varlığı ve Birliği - Allah’ın İsim ve Sıfatları",
+    "Kur’an-ı Kerim’de İnsan ve Özellikleri - İnsanın Allah ile İrtibatı",
+    "Kur’an-ı Kerim’de Gençler - Bir Genç Olarak Hz. Muhammed",
+    "Hz. Muhammed ve Gençler - Bazı Genç Sahabiler",
+    "Din ve Aile - Din, Kültür ve Sanat - Din ve Çevre - Din ve Sosyal Değişim",
+    "Din ve Ekonomi - Din ve Sosyal Adalet - Din ve Aile",
+    "Din, Kültür ve Sanat - Din ve Çevre - Din ve Sosyal Değişim - Din ve Ekonomi",
+    "Din ve Sosyal Adalet - İslam Ahlakının Konusu ve Gayesi - Kaynakları",
+    "Ahlak ve Terbiye İlişkisi - İslam Ahlakında Yerilen Bazı Davranışlar",
+    "Dini Yorum Farklılıklarının Sebepleri - Dini Yorumlarla İlgili Bazı Kavramlar",
+    "İslam Düşüncesinde İtikadi ve Siyasi Yorumlar - İslam Düşüncesinde Fıkhi Yorumlar"
+  ]
 }
 
-const extractStringConstant = (name: string) => {
-  const match = LEGACY_SOURCE.match(new RegExp(`const ${name} = "([^"]*)";`))
+export const AYT_TOPICS: TopicMap = {
+  "AYT Matematik": [
+    "Trigonometri",
+    "Yönlü Açılar",
+    "Trigonometrik Fonksiyonlar",
+    "Analitik Geometri",
+    "Parabol",
+    "Fonksiyonlarda Uygulamalar",
+    "Fonksiyonlarla İlgili Uygulamalar",
+    "İkinci Dereceden Fonksiyonlar ve Grafikleri",
+    "Fonksiyonların Dönüşümleri",
+    "Denklem ve Eşitsizlik Sistemleri",
+    "İkinci Dereceden İki Bilinmeyenli Denklem Sistemleri",
+    "İkinci Dereceden Bir Bilinmeyenli Eşitsizlikler ve Eşitsizlik Sistemleri",
+    "Olasılık",
+    "Koşullu Olasılık",
+    "Deneysel ve Teorik Olasılık",
+    "Üstel ve Logaritmik Fonksiyonlar",
+    "Üstel - Logaritma Fonksiyonu",
+    "Üstel, Logaritmik Denklemler ve Eşitsizlikler",
+    "Diziler",
+    "Trigonometri",
+    "Toplam-Fark ve İki Kat Açı Formülleri",
+    "Trigonometrik Denklemler",
+    "Dönüşümler",
+    "Analitik Düzlemde Temel Dönüşümler",
+    "Türev",
+    "Limit ve Süreklilik",
+    "Anlık Değişim Oranı ve Türev",
+    "Türevin Uygulamaları",
+    "İntegral",
+    "Belirsiz İntegral",
+    "Belirli İntegral ve Uygulamaları",
+    "Analitik Geometri",
+    "2.dereceden Eşitsizlikler",
+    "2.Dereceden Denklemler"
+  ],
+  "AYT Geometri": [
+    "Çember ve Daire",
+    "Çemberin Temel Elemanları - Açılar",
+    "Çemberde Teğet",
+    "Dairenin Çevresi ve Alanı",
+    "Uzay Geometri",
+    "Trigonometri",
+    "Katı Cisimler",
+    "Analitik Geometri",
+    "Dönüşümler"
+  ],
+  "AYT Fizik": [
+    "Vektörler",
+    "Bağıl Hareket",
+    "Newton’ın Hareket Yasaları",
+    "Bir Boyutta Sabit İvmeli Hareket",
+    "İki Boyutta Hareket",
+    "Kuvvet ve Hareket",
+    "Enerji ve Hareket",
+    "İtme ve Çizgisel Momentum",
+    "Tork",
+    "Denge ve Denge Şartları",
+    "Basit Makineler",
+    "Elektriksel Kuvvet ve Elektrik Alan",
+    "Elektriksel Potansiyel",
+    "Düzgün Elektrik Alan ve Sığa",
+    "Manyetizma ve Elektromanyetik İndüklenme",
+    "Alternatif Akım",
+    "Transformatörler",
+    "Düzgün Çembersel Hareket",
+    "Dönerek Öteleme Hareketi",
+    "Açısal Momentum",
+    "Kütle Çekim Kuvveti",
+    "Kepler Kanunları",
+    "Basit Harmonik Hareket",
+    "Dalga Mekaniği",
+    "Dalgalarda Kırınım, Girişim ve Doppler Olayı",
+    "Elektromanyetik Dalgalar",
+    "Atom Fiziğine Giriş ve Radyoaktivite",
+    "Atom Kavramının Tarihsel Gelişimi",
+    "Büyük Patlama ve Evrenin Oluşumu",
+    "Radyoaktivite",
+    "Modern Fizik",
+    "Özel Görelilik",
+    "Kuantum Fiziğine Giriş",
+    "Fotoelektrik Olayı",
+    "Compton Saçılması ve De Broglie Dalga Boyu",
+    "Modern Fiziğin Teknolojideki Uygulamaları",
+    "Görüntüleme Teknolojileri",
+    "Yarı İletken Teknolojisi",
+    "Süper İletkenler",
+    "Nanoteknoloji",
+    "Laser Işınları"
+  ],
+  "AYT Biyoloji": [
+    "Sinir Sistemi",
+    "Endokrin Sistem",
+    "Duyu Organları",
+    "Destek ve Hareket Sistemi",
+    "Sindirim Sistemi",
+    "Dolaşım Sistemi",
+    "Dolaşım Sistemleri",
+    "Solunum Sistemi",
+    "Üriner Sistem",
+    "İnsanda Üreme Sistemi",
+    "Üreme Sistemi ve Embriyonik Gelişim",
+    "Popülasyon Ekolojisi",
+    "Komünite Ekolojisi",
+    "Genden Proteine",
+    "Nükleik Asitlerin Keşfi ve Önemi",
+    "Genetik Şifre ve Protein Sentezi",
+    "Canlılarda Enerji Dönüşümleri",
+    "Canlılık ve Enerji",
+    "Fotosentez",
+    "Kemosentez",
+    "Hücresel Solunum",
+    "Bitki Biyolojisi",
+    "Bitkilerin Yapısı",
+    "Bitkilerde Madde Taşınması",
+    "Bitkilerde Eşeyli Üreme",
+    "Canlılar ve Çevre"
+  ],
+  "AYT Kimya": [
+    "Modern Atom Teorisi",
+    "Atomun Kuantum Modeli",
+    "Periyodik Sistem ve Elektron Dizilimleri - Periyodik Özellikler",
+    "Elementler - Yükseltgenme Basamakları",
+    "Gazlar",
+    "Sıvı Çözeltiler ve Çözünürlük",
+    "Çözücü ve Çözünen Etkileşimleri",
+    "Derişim Birimleri-Koligatif Özellikler",
+    "Çözünürlük - Çözünürlüğe Etki Eden Faktörler",
+    "Kimyasal Tepkimelerde Enerji",
+    "Tepkimelerde Isı Değişimi",
+    "Oluşum Entalpisi",
+    "Bağ Enerjileri - Tepkime Isılarının Toplanabilirliği",
+    "Kimyasal Tepkimelerde Hız",
+    "Kimyasal Tepkimelerde Denge",
+    "Kimya ve Elektrik",
+    "İndirgenme-Yükseltgenme Tepkimelerinde Elektrik Akımı",
+    "Elektrotlar ve Elektrokimyasal Hücreler",
+    "Elektrot Potansiyelleri - Kimyasallardan Elektrik Üretimi",
+    "Elektroliz - Korozyon",
+    "Karbon Kimyasına Giriş",
+    "Anorganik ve Organik Bileşikler",
+    "Basit Formül ve Molekül Formülü",
+    "Doğada Karbon - Lewis Formülleri",
+    "Hibritleşme-Molekül Geometrileri",
+    "Hidrokarbonlar - Fonksiyonel Gruplar",
+    "Organik Bileşikler",
+    "Alkoller - Eterler",
+    "Karbonil Bileşikleri",
+    "Karboksilik Asitler",
+    "Esterler",
+    "Enerji Kaynakları ve Bilimsel Gelişmeler",
+    "Enerji Kaynakları ve Bilimsel Gelişmeler"
+  ]
+}
 
-  if (!match) {
-    throw new Error(`Legacy string sabiti bulunamadi: ${name}`)
+export const AYT_EQUAL_WEIGHT_TOPICS: TopicMap = {
+  "AYT Matematik": [
+    "Trigonometri",
+    "Yönlü Açılar",
+    "Trigonometrik Fonksiyonlar",
+    "Analitik Geometri",
+    "Parabol",
+    "Fonksiyonlarda Uygulamalar",
+    "Fonksiyonlarla İlgili Uygulamalar",
+    "İkinci Dereceden Fonksiyonlar ve Grafikleri",
+    "Fonksiyonların Dönüşümleri",
+    "Denklem ve Eşitsizlik Sistemleri",
+    "İkinci Dereceden İki Bilinmeyenli Denklem Sistemleri",
+    "İkinci Dereceden Bir Bilinmeyenli Eşitsizlikler ve Eşitsizlik Sistemleri",
+    "Olasılık",
+    "Koşullu Olasılık",
+    "Deneysel ve Teorik Olasılık",
+    "Üstel ve Logaritmik Fonksiyonlar",
+    "Üstel - Logaritma Fonksiyonu",
+    "Üstel, Logaritmik Denklemler ve Eşitsizlikler",
+    "Diziler",
+    "Trigonometri",
+    "Toplam-Fark ve İki Kat Açı Formülleri",
+    "Trigonometrik Denklemler",
+    "Dönüşümler",
+    "Analitik Düzlemde Temel Dönüşümler",
+    "Türev",
+    "Limit ve Süreklilik",
+    "Anlık Değişim Oranı ve Türev",
+    "Türevin Uygulamaları",
+    "İntegral",
+    "Belirsiz İntegral",
+    "Belirli İntegral ve Uygulamaları",
+    "Analitik Geometri",
+    "2.dereceden Eşitsizlikler",
+    "2.Dereceden Denklemler"
+  ],
+  "AYT Geometri": [
+    "Çember ve Daire",
+    "Çemberin Temel Elemanları - Açılar",
+    "Çemberde Teğet",
+    "Dairenin Çevresi ve Alanı",
+    "Uzay Geometri",
+    "Trigonometri",
+    "Katı Cisimler",
+    "Analitik Geometri",
+    "Dönüşümler"
+  ],
+  "AYT Edebiyat": [
+    "Güzel Sanatlar ve Edebiyat",
+    "Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
+    "Olay Çevresinde Oluşan Edebi Metinler",
+    "Öğretici Metinler (Edebiyat 9. Sınıf)",
+    "Tarih İçinde Türk Edebiyatı",
+    "Destan Dönemi Türk Edebiyatı",
+    "İslam Uygarlığı Çevresinde Gelişen Türk Edebiyatı",
+    "Batı Tesirindeki Türk Edebiyatında Üç Büyük Dönem",
+    "Tanzimat Dönemi Edebiyatı (1860-1896)",
+    "Servet-i Fünun Edebiyatı (Edebiyat-ı Cedide) (1896-1901) ve Fecr-i Ati Topluluğu (1909-1912)",
+    "Milli Edebiyat Dönemi (1911-1923)",
+    "Cumhuriyet Dönemi Türk Edebiyatı (1923-...)",
+    "Cumhuriyet Döneminde Öğretici Metinler",
+    "Cumhuriyet Döneminde Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
+    "Cumhuriyet Döneminde Olay Çevresinde Oluşan Edebi Metinler"
+  ],
+  "AYT Tarih": [
+    "Tarih Bilimi",
+    "Uygarlığın Doğuşu ve İlk Uygarlıklar",
+    "İlk Türk Devletleri",
+    "İslam Tarihi ve Uygarlığı",
+    "Türk-İslam Devletleri",
+    "Türkiye Tarihi",
+    "Beylikten Devlete (1300-1453)",
+    "Dünya Gücü: Osmanlı Devleti (1453-1600)",
+    "Arayış Yılları 17. yüzyıl",
+    "Avrupa ve Osmanlı Devleti (18. Yüzyıl)",
+    "En Uzun Yüzyıl (1800-1922)",
+    "1881'den 1919'a Mustafa Kemal",
+    "I.Dünya Savaşı",
+    "Milli Mücadele'nin Hazırlık Dönemi",
+    "Kurtuluş Savaşı'nda Cepheler",
+    "Türk İnkılabı",
+    "Atatürkçülük ve Atatürk İlkeleri",
+    "Atatürk Dönemi Türk Dış Politikası",
+    "Atatürk'ün Ölümü",
+    "Yüzyıl Başlarında Dünya",
+    "İkinci Dünya Savaşı",
+    "Soğuk Savaş Dönemi",
+    "Yumuşama Dönemi ve Sonrası",
+    "Küreselleşen Dünya",
+    "Türklerde Devlet Teşkilatı",
+    "Türklerde Toplum Yapısı",
+    "Türklerde Hukuk",
+    "Türklerde Ekonomi",
+    "Türklerde Eğitim",
+    "Türklerde Sanat"
+  ],
+  "AYT Coğrafya": [
+    "Eğitimin Temelleri",
+    "Öğretim Yöntem ve Teknikleri",
+    "Ekosistem",
+    "Nüfus Politikaları",
+    "Türkiye’de Nüfus ve Yerleşme",
+    "Ekonomik Faaliyetler ve Doğal Kaynaklar",
+    "Göç ve Şehirleşme",
+    "Türkiye Ekonomisi",
+    "Türkiye’nin İşlevsel Bölgeleri ve Kalkınma Projeleri",
+    "Küresel Ticaret",
+    "İlk Uygarlıklar",
+    "Küresel ve Bölgesel Örgütler",
+    "Ülkeler Arası Etkileşimler",
+    "Bölgeler ve Ülkeler",
+    "Çevre"
+  ]
+}
+
+export const AYT_VERBAL_TOPICS: TopicMap = {
+  "AYT Edebiyat": [
+    "Güzel Sanatlar ve Edebiyat",
+    "Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
+    "Olay Çevresinde Oluşan Edebi Metinler",
+    "Öğretici Metinler (Edebiyat 9. Sınıf)",
+    "Tarih İçinde Türk Edebiyatı",
+    "Destan Dönemi Türk Edebiyatı",
+    "İslam Uygarlığı Çevresinde Gelişen Türk Edebiyatı",
+    "Batı Tesirindeki Türk Edebiyatına Giriş (Yenileşme Dönemi Türk Edebiyatı)",
+    "Tanzimat Dönemi Edebiyatı (1860-1896)",
+    "Servet-i Fünun Edebiyatı (Edebiyat-ı Cedide) (1896-1901) ve Fecr-i Ati Topluluğu (1909-1912)",
+    "Milli Edebiyat Dönemi (1911-1923)",
+    "Cumhuriyet Dönemi Türk Edebiyatı (1923-...)",
+    "Cumhuriyet Döneminde Öğretici Metinler",
+    "Cumhuriyet Döneminde Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
+    "Cumhuriyet Döneminde Olay Çevresinde Oluşan Edebi Metinler"
+  ],
+  "AYT Tarih": [
+    "Tarih Bilimi",
+    "Uygarlığın Doğuşu ve İlk Uygarlıklar",
+    "İlk Türk Devletleri",
+    "İslam Tarihi ve Uygarlığı",
+    "Türk-İslam Devletleri",
+    "Türkiye Tarihi",
+    "Beylikten Devlete (1300-1453)",
+    "Dünya Gücü: Osmanlı Devleti (1453-1600)",
+    "Arayış Yılları 17. yüzyıl",
+    "Avrupa ve Osmanlı Devleti (18. Yüzyıl)",
+    "En Uzun Yüzyıl (1800-1922)",
+    "1881'den 1919'a Mustafa Kemal",
+    "I.Dünya Savaşı",
+    "Milli Mücadele'nin Hazırlık Dönemi",
+    "Kurtuluş Savaşı'nda Cepheler",
+    "Türk İnkılabı",
+    "Atatürkçülük ve Atatürk İlkeleri",
+    "Atatürk Dönemi Türk Dış Politikası",
+    "Atatürk'ün Ölümü",
+    "Yüzyıl Başlarında Dünya",
+    "İkinci Dünya Savaşı",
+    "Soğuk Savaş Dönemi",
+    "Yumuşama Dönemi ve Sonrası",
+    "Küreselleşen Dünya",
+    "Türklerde Devlet Teşkilatı",
+    "Türklerde Toplum Yapısı",
+    "Türklerde Hukuk",
+    "Türklerde Ekonomi",
+    "Türklerde Eğitim",
+    "Türklerde Sanat"
+  ],
+  "AYT Felsefe Grubu": [
+    "Felsefenin Alanı",
+    "Bilgi Felsefesi",
+    "Bilim Felsefesi",
+    "Varlık Felsefesi",
+    "Ahlak Felsefesi",
+    "Siyaset Felsefesi",
+    "Sanat Felsefesi",
+    "Din Felsefesi",
+    "Mantığa Giriş",
+    "Klasik Mantık",
+    "Mantık ve Dil",
+    "Sembolik Mantık",
+    "Psikoloji Bilimini Tanıyalım",
+    "Psikolojinin Temel Süreçleri",
+    "Öğrenme Bellek Düşünme",
+    "Ruh Sağlığının Temelleri",
+    "Sosyolojiye Giriş",
+    "Birey ve Toplum",
+    "Toplumsal Yapı",
+    "Toplumsal Değişme ve Gelişme",
+    "Toplum ve Kültür",
+    "Toplumsal Kurumlar"
+  ],
+  "AYT Coğrafya": [
+    "Ekosistem",
+    "Nüfus Politikaları",
+    "Türkiye’de Nüfus ve Yerleşme",
+    "Ekonomik Faaliyetler ve Doğal Kaynaklar",
+    "Göç ve Şehirleşme",
+    "Türkiye Ekonomisi",
+    "Türkiye’nin İşlevsel Bölgeleri ve Kalkınma Projeleri",
+    "Küresel Ticaret",
+    "İlk Uygarlıklar",
+    "Küresel ve Bölgesel Örgütler",
+    "Ülkeler Arası Etkileşimler",
+    "Bölgeler ve Ülkeler",
+    "Çevre"
+  ],
+  "AYT Din Kültürü": [
+    "Varoluşun ve Hayatın Anlamı - Ahiret Âlemi",
+    "Dünya ve Ahiret",
+    "Kur’an’a Göre Hz. Muhammed",
+    "Kur’an’da Bazı Kavramlar",
+    "İnançla İlgili Meseleler",
+    "Yahudilik ve Hristiyanlık",
+    "Din Kurumu ve Toplumsal Hayat - Ekonomi Kurumu ve Toplumsal Hayat - Siyaset Kurumu ve Toplumsal Hayat",
+    "Anadolu’da İslam",
+    "İslam Düşüncesinde Tasavvufi Yorumlar",
+    "Güncel Dini Meseleler",
+    "Hint ve Çin Dinleri"
+  ]
+}
+
+export const KPSS_TOPICS: Record<string, TopicMap> = {
+  "KPSS-B": {
+    "Türkçe KPSS-B": [
+      "Sözcükte Anlam",
+      "Cümlede Anlam",
+      "Paragrafta Anlam",
+      "Sözel Muhakeme ve Mantık",
+      "Ses Bilgisi",
+      "Sözcükte Yapı",
+      "Sözcük Türleri",
+      "Cümlenin Ögeleri",
+      "Cümle Bilgisi",
+      "Yazım Kuralları",
+      "Noktalama İşaretleri",
+      "Anlatım Bozuklukları"
+    ],
+    "Matematik KPSS-B": [
+      "Sayılar",
+      "Sayı Basamakları",
+      "Asal sayılar-Faktöriyel",
+      "Bölünebilme, EBOB-EKOK",
+      "Rasyonel Sayılar",
+      "Basit Denklemler",
+      "Üslü Sayılar",
+      "Köklü Sayılar",
+      "Mutlak Değer",
+      "Problemler",
+      "Sayısal Mantık",
+      "Fonksiyonlar",
+      "Kümeler",
+      "Çarpanlara Ayırma",
+      "İşlem",
+      "Permütasyon / Kombinasyon",
+      "Olasılık",
+      "Açılar ve Üçgenler",
+      "Çokgenler ve Dörtgenler",
+      "Çember ve Daire",
+      "Analitik Geometri",
+      "Katı Cisimler"
+    ],
+    "Tarih KPSS-B": [
+      "İslamiyet Öncesi Türk Tarihi",
+      "Türk-İslam Tarihi",
+      "Türkiye Tarihi",
+      "Osmanlı Kültür-Medeniyet",
+      "Osmanlı Kuruluş D.",
+      "Osmanlı Yükselme D.",
+      "Osmanlı Duraklama D.",
+      "Osmanlı Gerileme D.",
+      "Osmanlı Devleti Dağılma",
+      "20. yy Osmanlı- I. Dünya Savaşı",
+      "Atatürk'ün Hayatı",
+      "Milli Mücadele ve Kurtuluş Savaşı",
+      "Atatürk İlkeleri ve İnkılapları",
+      "Atatürk Dönemi İç ve Dış Politikalar",
+      "İki Savaş Arası Dünya ve II. Dünya Savaşı",
+      "Soğuk Savaş Dönemi",
+      "Yumuşama Dönemi",
+      "Küreselleşen Dünya"
+    ],
+    "Coğrafya KPSS-B": [
+      "Türkiye’nin Coğrafi Konumu",
+      "Türkiye’nin İklimi ve Bitki Örtüsü",
+      "Türkiye’nin Yer Şekilleri",
+      "Türkiye’de Nüfus ve Yerleşme",
+      "Türkiye'de Tarım",
+      "Türkiye'de Hayvancılık",
+      "Türkiye'de Sanayi",
+      "Türkiye'nin Madenleri ve Enerji Kaynakları",
+      "Türkiye'de Ulaşım,Ticaret,Turizm"
+    ],
+    "Vatandaşlık KPSS-B": [
+      "Temel Hukuk Kavramları",
+      "Anayasa Bilgisi ve Tarihi",
+      "Temel Hak Ödevler",
+      "Yasama",
+      "Yürütme",
+      "Yargı",
+      "İdare Hukuku"
+    ]
+  },
+  "MEB-AGS": {
+    "Sözel Yetenek": [
+      "Sözcükte Anlam",
+      "Cümlede Anlam",
+      "Paragrafta Anlam",
+      "Sözel Muhakeme ve Mantık"
+    ],
+    "Sayısal Yetenek": [
+      "Sayılar",
+      "Sayı Basamakları",
+      "Asal Sayılar ve Faktöriyel",
+      "Bölünebilme, EBOB - EKOK",
+      "Rasyonel Sayılar",
+      "Basit Denklemler",
+      "Üslü Sayılar",
+      "Köklü Sayılar",
+      "Mutlak Değer",
+      "Problemler",
+      "Sayısal Mantık",
+      "Fonksiyonlar",
+      "Kümeler",
+      "Çarpanlara Ayırma",
+      "İşlem",
+      "Permütasyon / Kombinasyon",
+      "Olasılık"
+    ],
+    "Tarih": [
+      "İslamiyet Öncesi Türk Tarihi",
+      "Türk-İslam Tarihi",
+      "Türkiye Tarihi",
+      "Osmanlı Kültür-Medeniyet",
+      "Osmanlı Kuruluş D.",
+      "Osmanlı Yükselme D.",
+      "Osmanlı Duraklama D.",
+      "Osmanlı Gerileme D.",
+      "Osmanlı Devleti Dağılma",
+      "20. yy Osmanlı- I. Dünya Savaşı",
+      "Atatürk'ün Hayatı",
+      "Milli Mücadele ve Kurtuluş Savaşı",
+      "Atatürk İlkeleri ve İnkılapları",
+      "Atatürk Dönemi İç ve Dış Politikalar",
+      "İki Savaş Arası Dünya ve II. Dünya Savaşı",
+      "Soğuk Savaş Dönemi",
+      "Yumuşama Dönemi",
+      "Küreselleşen Dünya"
+    ],
+    "Türkiye Coğrafyası": [
+      "Türkiye’nin Coğrafi Konumu",
+      "Türkiye’nin İklimi ve Bitki Örtüsü",
+      "Türkiye’nin Yer Şekilleri",
+      "Türkiye’de Nüfus ve Yerleşme",
+      "Türkiye'de Tarım",
+      "Türkiye'de Hayvancılık",
+      "Türkiye'de Sanayi",
+      "Türkiye'nin Madenleri ve Enerji Kaynakları",
+      "Türkiye'de Ulaşım, Ticaret, Turizm"
+    ],
+    "Eğitim Bilimleri ve Türk Eğitim Sistemi": [
+      "Eğitimin Temelleri",
+      "Program Okuryazarlığı",
+      "Türk Milli Eğitim Sisteminin Genel Yapısı",
+      "Türkiye Yüzyılı Maarif Modeli",
+      "Sınıf Yönetimi",
+      "Öğretim Yöntem ve Teknikleri",
+      "Eğitimde Ölçme ve Değerlendirme",
+      "Gelişim Psikolojisi",
+      "Öğrenme Psikolojisi",
+      "Rehberlik",
+      "Eğitim ve Öğretim Teknolojileri"
+    ],
+    "Mevzuat": [
+      "Anayasa Bilgisi ve Tarihi",
+      "Temel Hak ve Ödevler",
+      "Yasama",
+      "Yürütme",
+      "Yargı",
+      "İdare Hukuku"
+    ]
   }
-
-  return match[1]
 }
-
-export const CLASS_TOPICS = parseJsonLikeLiteral<TopicLibrary>('CLASS_TOPICS')
-export const EDUCATION_LEVELS = parseJsonLikeLiteral<EducationLevelsMap>('EDUCATION_LEVELS')
-export const TYT_TOPICS = parseJsonLikeLiteral<TopicMap>('TYT_TOPICS')
-export const AYT_TOPICS = parseJsonLikeLiteral<TopicMap>('AYT_TOPICS')
-export const AYT_EQUAL_WEIGHT_TOPICS = parseJsonLikeLiteral<TopicMap>('AYT_EQUAL_WEIGHT_TOPICS')
-export const AYT_VERBAL_TOPICS = parseJsonLikeLiteral<TopicMap>('AYT_VERBAL_TOPICS')
-export const KPSS_TOPICS = parseJsonLikeLiteral<Record<string, TopicMap>>('KPSS_TOPICS')
 
 export const mergeTopicMaps = (topicMaps: TopicMap[]) => {
   const merged: TopicMap = {}
@@ -123,34 +1158,31 @@ export const mergeTopicMaps = (topicMaps: TopicMap[]) => {
   return merged
 }
 
-export const AYT_TOPICS_BY_FIELD: Record<string, TopicMap> = {
-  Sayisal: AYT_TOPICS,
-  'Sayısal': AYT_TOPICS,
-  'Esit Agirlik': AYT_EQUAL_WEIGHT_TOPICS,
-  'Eşit Ağırlık': AYT_EQUAL_WEIGHT_TOPICS,
-  Sozel: AYT_VERBAL_TOPICS,
-  Sözel: AYT_VERBAL_TOPICS,
+export const AYT_TOPICS_BY_FIELD: Record<StudyField, TopicMap> = {
+  [StudyField.Numeric]: AYT_TOPICS,
+  [StudyField.EqualWeight]: AYT_EQUAL_WEIGHT_TOPICS,
+  [StudyField.Verbal]: AYT_VERBAL_TOPICS,
 }
 
-export const EXAM_TRACK_TOPICS: Record<string, TopicMap> = {
-  TYT: TYT_TOPICS,
-  AYT: AYT_TOPICS,
-  'TYT + AYT': mergeTopicMaps([TYT_TOPICS, AYT_TOPICS]),
-  'KPSS-B': KPSS_TOPICS['KPSS-B'] ?? {},
-  'MEB-AGS': KPSS_TOPICS['MEB-AGS'] ?? {},
+export const EXAM_TRACK_TOPICS: Record<ExamTrack, TopicMap> = {
+  [ExamTrack.TYT]: TYT_TOPICS,
+  [ExamTrack.AYT]: AYT_TOPICS,
+  [ExamTrack.TYTAndAYT]: mergeTopicMaps([TYT_TOPICS, AYT_TOPICS]),
+  [ExamTrack.KPSSB]: KPSS_TOPICS[ExamTrack.KPSSB] ?? {},
+  [ExamTrack.MEBAGS]: KPSS_TOPICS[ExamTrack.MEBAGS] ?? {},
 }
 
-export const EDUCATION_LEVEL_OPTIONS = ['Ortaokul', 'Lise', 'Lisans']
-export const STUDY_FIELD_OPTIONS = ['Sayısal', 'Eşit Ağırlık', 'Sözel']
+export const EDUCATION_LEVEL_OPTIONS = Object.values(EducationLevel)
+export const STUDY_FIELD_OPTIONS = Object.values(StudyField)
 
-export const SUPABASE_URL = extractStringConstant('SUPABASE_URL')
-export const SUPABASE_ANON_KEY = extractStringConstant('SUPABASE_ANON_KEY')
-export const MANAGED_STUDENT_DOMAIN = extractStringConstant('MANAGED_STUDENT_DOMAIN')
-export const CREATE_STUDENT_FUNCTION = extractStringConstant('CREATE_STUDENT_FUNCTION')
-export const LIST_MANAGED_STUDENTS_FUNCTION = extractStringConstant('LIST_MANAGED_STUDENTS_FUNCTION')
-export const SAVE_STUDY_PROGRAM_FUNCTION = extractStringConstant('SAVE_STUDY_PROGRAM_FUNCTION')
-export const LIST_STUDY_PROGRAMS_FUNCTION = extractStringConstant('LIST_STUDY_PROGRAMS_FUNCTION')
-export const DELETE_STUDY_PROGRAM_FUNCTION = extractStringConstant('DELETE_STUDY_PROGRAM_FUNCTION')
-export const LIST_STUDENT_TOPIC_PROGRESS_FUNCTION = extractStringConstant('LIST_STUDENT_TOPIC_PROGRESS_FUNCTION')
-export const SAVE_STUDENT_TOPIC_PROGRESS_FUNCTION = extractStringConstant('SAVE_STUDENT_TOPIC_PROGRESS_FUNCTION')
-export const DELETE_STUDENT_FUNCTION = extractStringConstant('DELETE_STUDENT_FUNCTION')
+export const SUPABASE_URL = "https://lthjgrffgahuqqqaigky.supabase.co"
+export const SUPABASE_ANON_KEY = "sb_publishable_LEJ7nhe4PLSyMsvpGQzPPA_LhQqQUTJ"
+export const MANAGED_STUDENT_DOMAIN = "ogrenci.example.com"
+export const CREATE_STUDENT_FUNCTION = "create-student-account"
+export const LIST_MANAGED_STUDENTS_FUNCTION = "list-managed-students"
+export const SAVE_STUDY_PROGRAM_FUNCTION = "save-study-program"
+export const LIST_STUDY_PROGRAMS_FUNCTION = "list-study-programs"
+export const DELETE_STUDY_PROGRAM_FUNCTION = "delete-study-program"
+export const LIST_STUDENT_TOPIC_PROGRESS_FUNCTION = "list-student-topic-progress"
+export const SAVE_STUDENT_TOPIC_PROGRESS_FUNCTION = "save-student-topic-progress"
+export const DELETE_STUDENT_FUNCTION = "delete-student"

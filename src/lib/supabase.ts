@@ -20,8 +20,8 @@ import type {
   Profile,
   StudentRow,
   TopicProgressOverride,
-  UserRole,
 } from '../types'
+import { UserRole } from '../types'
 
 let supabaseClient: SupabaseClient | null = null
 
@@ -123,7 +123,7 @@ export const signInWithRole = async (role: UserRole, identity: string, password:
     throw new Error('Supabase bağlantısı kurulamadı.')
   }
 
-  if (role === 'student') {
+  if (role === UserRole.Student) {
     const candidates = buildStudentAuthEmailCandidates(identity)
     let lastError = 'Invalid login credentials'
 
@@ -158,14 +158,14 @@ export const signUpTeacher = async (fullName: string, email: string, password: s
 
   const signupResult = await client.auth.signUp({
     email: email.trim().toLowerCase(),
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        role: 'teacher',
-      },
-    },
-  })
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            role: UserRole.Teacher,
+          },
+        },
+      })
 
   if (signupResult.error) {
     throw new Error(signupResult.error.message)
@@ -207,7 +207,7 @@ export const getProfileFromSession = async (session: Session) => {
     id: session.user.id,
     full_name: metadata.full_name ?? session.user.email ?? 'Kullanıcı',
     email: session.user.email ?? '',
-    role: (metadata.role as UserRole) ?? 'teacher',
+    role: (metadata.role as UserRole) ?? UserRole.Teacher,
   }
 }
 

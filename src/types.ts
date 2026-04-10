@@ -1,8 +1,51 @@
 export type TopicMap = Record<string, string[]>
 
-export type UserRole = 'teacher' | 'student'
+export enum UserRole {
+  Teacher = 'teacher',
+  Student = 'student',
+}
 
-export type SaveFeedbackType = 'success' | 'error'
+export enum SaveFeedbackType {
+  Success = 'success',
+  Error = 'error',
+}
+
+export enum AppStep {
+  Setup = 'setup',
+  Editor = 'editor',
+  Print = 'print',
+  Analysis = 'analysis',
+}
+
+export enum AutoPrintMode {
+  Program = 'program',
+  Analysis = 'analysis',
+}
+
+export enum AuthMode {
+  SignIn = 'signin',
+  SignUp = 'signup',
+}
+
+export enum EducationLevel {
+  MiddleSchool = 'Ortaokul',
+  HighSchool = 'Lise',
+  Undergraduate = 'Lisans',
+}
+
+export enum StudyField {
+  Numeric = 'Sayısal',
+  EqualWeight = 'Eşit Ağırlık',
+  Verbal = 'Sözel',
+}
+
+export enum ExamTrack {
+  TYT = 'TYT',
+  AYT = 'AYT',
+  TYTAndAYT = 'TYT + AYT',
+  KPSSB = 'KPSS-B',
+  MEBAGS = 'MEB-AGS',
+}
 
 export interface ProgramRow {
   time: string
@@ -22,10 +65,10 @@ export interface ProgramDraft {
   student: string
   teacher: string
   includeQuestionTracker: boolean
-  educationLevel: string
+  educationLevel: EducationLevel | ''
   classLevel: string
-  examTrack: string
-  studyField: string
+  examTrack: ExamTrack | ''
+  studyField: StudyField | ''
   start: string
   end: string
   days: ProgramDay[]
@@ -54,10 +97,10 @@ export interface StudentRow {
   id: string
   profile_id: string
   school_name: string
-  education_level: string
+  education_level: EducationLevel | ''
   class_level: string
-  exam_track: string
-  study_field: string
+  exam_track: ExamTrack | ''
+  study_field: StudyField | ''
 }
 
 export interface ManagedStudent {
@@ -66,10 +109,10 @@ export interface ManagedStudent {
   full_name: string
   email: string
   school_name: string
-  education_level: string
+  education_level: EducationLevel | ''
   class_level: string
-  exam_track: string
-  study_field: string
+  exam_track: ExamTrack | ''
+  study_field: StudyField | ''
 }
 
 export interface ProgramRecord {
@@ -116,8 +159,8 @@ export interface AuthFormState {
 
 export interface ManagedStudentCreateForm {
   fullName: string
-  educationLevel: string
+  educationLevel: EducationLevel | ''
   classLevel: string
-  examTrack: string
+  examTrack: ExamTrack | ''
   password: string
 }

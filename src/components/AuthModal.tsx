@@ -1,8 +1,8 @@
-import type { AuthFormState, UserRole } from '../types'
+import { AuthMode, UserRole, type AuthFormState } from '../types'
 
 interface AuthModalProps {
   open: boolean
-  mode: 'signin' | 'signup'
+  mode: AuthMode
   role: UserRole
   busy: boolean
   form: AuthFormState
@@ -14,8 +14,8 @@ interface AuthModalProps {
   onSubmit: () => void
 }
 
-const buildIdentityCopy = (mode: 'signin' | 'signup', role: UserRole) => {
-  if (mode === 'signup') {
+const buildIdentityCopy = (mode: AuthMode, role: UserRole) => {
+  if (mode === AuthMode.SignUp) {
     return {
       title: 'Öğretmen Kaydı',
       submitLabel: 'Öğretmen Hesabı Oluştur',
@@ -27,7 +27,7 @@ const buildIdentityCopy = (mode: 'signin' | 'signup', role: UserRole) => {
     }
   }
 
-  if (role === 'student') {
+  if (role === UserRole.Student) {
     return {
       title: 'Giriş Yap',
       submitLabel: 'Giriş Yap',
@@ -80,7 +80,7 @@ export function AuthModal({
         <h3>{copy.title}</h3>
 
         <div className="auth-grid">
-          {mode === 'signup' ? (
+          {mode === AuthMode.SignUp ? (
             <div className="field">
               <label htmlFor="authFullName">Ad Soyad</label>
               <input
@@ -103,8 +103,8 @@ export function AuthModal({
                   onRoleChange(event.target.value as UserRole)
                 }}
               >
-                <option value="teacher">Öğretmen</option>
-                <option value="student">Öğrenci</option>
+                <option value={UserRole.Teacher}>Öğretmen</option>
+                <option value={UserRole.Student}>Öğrenci</option>
               </select>
             </div>
           )}

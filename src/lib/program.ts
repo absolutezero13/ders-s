@@ -5,14 +5,17 @@ import {
   EXAM_TRACK_TOPICS,
 } from '../data/legacy'
 import { formatCardTitle, getDatesInRange } from './date'
-import type {
-  ManagedStudent,
-  ProgramDay,
-  ProgramDraft,
-  ProgramRecord,
-  ProgramRow,
-  QuestionTrackerRow,
-  TopicMap,
+import {
+  EducationLevel,
+  ExamTrack,
+  StudyField,
+  type ManagedStudent,
+  type ProgramDay,
+  type ProgramDraft,
+  type ProgramRecord,
+  type ProgramRow,
+  type QuestionTrackerRow,
+  type TopicMap,
 } from '../types'
 
 export const STORAGE_KEY = 'haftalik_program_v2'
@@ -108,44 +111,60 @@ export const clearDraftFromStorage = () => {
 }
 
 export const inferEducationLevel = (classLevel: string) => {
-  if (EDUCATION_LEVELS.Ortaokul.includes(classLevel)) {
-    return 'Ortaokul'
+  if (EDUCATION_LEVELS[EducationLevel.MiddleSchool].includes(classLevel)) {
+    return EducationLevel.MiddleSchool
   }
 
-  if (EDUCATION_LEVELS.Lise.includes(classLevel)) {
-    return 'Lise'
+  if (EDUCATION_LEVELS[EducationLevel.HighSchool].includes(classLevel)) {
+    return EducationLevel.HighSchool
   }
 
-  if (classLevel === 'Lisans') {
-    return 'Lisans'
+  if (classLevel === EducationLevel.Undergraduate) {
+    return EducationLevel.Undergraduate
   }
 
   return ''
 }
 
 export const getSelectedClassLevel = (draft: Pick<ProgramDraft, 'educationLevel' | 'classLevel'>) =>
-  draft.educationLevel === 'Lisans' ? 'Lisans' : draft.classLevel
+  draft.educationLevel === EducationLevel.Undergraduate ? EducationLevel.Undergraduate : draft.classLevel
+
+const getAytTopicsByField = (studyField: ProgramDraft['studyField']) => {
+  if (!studyField) {
+    return {}
+  }
+
+  return AYT_TOPICS_BY_FIELD[studyField as StudyField] ?? {}
+}
+
+const getTopicsByExamTrack = (examTrack: ProgramDraft['examTrack']) => {
+  if (!examTrack) {
+    return {}
+  }
+
+  return EXAM_TRACK_TOPICS[examTrack as ExamTrack] ?? {}
+}
 
 export const getTopicsBySelection = (selection: {
-  educationLevel: string
+  educationLevel: ProgramDraft['educationLevel']
   classLevel: string
-  examTrack: string
-  studyField: string
+  examTrack: ProgramDraft['examTrack']
+  studyField: ProgramDraft['studyField']
 }) => {
-  if (selection.educationLevel === 'Lisans') {
-    return EXAM_TRACK_TOPICS[selection.examTrack] ?? {}
+  if (selection.educationLevel === EducationLevel.Undergraduate) {
+    return getTopicsByExamTrack(selection.examTrack)
   }
 
   if (selection.classLevel === '12. Sınıf') {
-    if (selection.examTrack === 'AYT') {
-      return AYT_TOPICS_BY_FIELD[selection.studyField] ?? {}
+    if (selection.examTrack === ExamTrack.AYT) {
+      return getAytTopicsByField(selection.studyField)
     }
 
-    if (selection.examTrack === 'TYT + AYT') {
-      const aytTopics = AYT_TOPICS_BY_FIELD[selection.studyField] ?? {}
+    if (selection.examTrack === ExamTrack.TYTAndAYT) {
+      const aytTopics = getAytTopicsByField(selection.studyField)
       const merged: TopicMap = {}
 
-      ;[EXAM_TRACK_TOPICS.TYT, aytTopics].forEach((topicMap) => {
+      ;[EXAM_TRACK_TOPICS[ExamTrack.TYT], aytTopics].forEach((topicMap) => {
         Object.entries(topicMap).forEach(([lesson, topics]) => {
           merged[lesson] ??= []
 
@@ -160,7 +179,7 @@ export const getTopicsBySelection = (selection: {
       return merged
     }
 
-    return EXAM_TRACK_TOPICS[selection.examTrack] ?? {}
+    return getTopicsByExamTrack(selection.examTrack)
   }
 
   return CLASS_TOPICS[selection.classLevel] ?? {}
@@ -194,6 +213,16 @@ export const getTopicsForLesson = (
   draft: Pick<ProgramDraft, 'educationLevel' | 'classLevel' | 'examTrack' | 'studyField'>,
   lesson: string,
 ) => getTopicsByDraft(draft)[lesson] ?? []
+
+export const buildDraftFromProgramRecord = (program: ProgramRecord) => {
+  const normalizedDraft = normalizeDraft(program.draft_json ?? createEmptyDraft())
+
+  if (!normalizedDraft.educationLevel && normalizedDraft.classLevel) {
+    normalizedDraft.educationLevel = inferEducationLevel(normalizedDraft.classLevel)
+  }
+
+  return normalizedDraft
+}
 
 export const buildDraftDays = (start: string, end: string, existingDays: ProgramDay[] = []) => {
   const dates = getDatesInRange(start, end)
@@ -276,7 +305,7 @@ export const validateSetupDraft = (draft: ProgramDraft) => {
     return 'Lütfen tüm alanları doldurun.'
   }
 
-  if (draft.educationLevel === 'Lisans' && !draft.examTrack) {
+  if (draft.educationLevel === EducationLevel.Undergraduate && !draft.examTrack) {
     return 'Lütfen sınav seçimini yapın.'
   }
 
@@ -286,7 +315,7 @@ export const validateSetupDraft = (draft: ProgramDraft) => {
 
   if (
     draft.classLevel === '12. Sınıf'
-    && (draft.examTrack === 'AYT' || draft.examTrack === 'TYT + AYT')
+    && (draft.examTrack === ExamTrack.AYT || draft.examTrack === ExamTrack.TYTAndAYT)
     && !draft.studyField
   ) {
     return 'Lütfen alan seçimini yapın.'

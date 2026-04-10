@@ -13,6 +13,14 @@ interface AnalysisBoardProps {
   emptyMessage: string
 }
 
+type LessonStyleVars = CSSProperties & {
+  '--lesson-accent': string
+  '--lesson-soft': string
+  '--lesson-border': string
+  '--lesson-badge-bg': string
+  '--lesson-badge-text': string
+}
+
 const getLessonColorPalette = (lessonName: string) => {
   const lesson = lessonName.toLocaleLowerCase('tr-TR')
 
@@ -127,13 +135,13 @@ export function AnalysisBoard({
         <div className="analysis-board">
           {visibleLessons.map((lesson) => {
             const palette = getLessonColorPalette(lesson.lesson)
-            const lessonStyle = {
-              ['--lesson-accent' as const]: palette.accent,
-              ['--lesson-soft' as const]: palette.soft,
-              ['--lesson-border' as const]: palette.border,
-              ['--lesson-badge-bg' as const]: palette.badgeBg,
-              ['--lesson-badge-text' as const]: palette.badgeText,
-            } as CSSProperties
+            const lessonStyle: LessonStyleVars = {
+              '--lesson-accent': palette.accent,
+              '--lesson-soft': palette.soft,
+              '--lesson-border': palette.border,
+              '--lesson-badge-bg': palette.badgeBg,
+              '--lesson-badge-text': palette.badgeText,
+            }
 
             return (
               <div key={lesson.lesson} className="analysis-lesson" style={lessonStyle}>
